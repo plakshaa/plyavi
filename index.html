@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plyavi Residency — Week -1 Civic Web3 Residency for Devcon &amp; ETHGlobal</title>
+  <meta
+    name="description"
+    content="Plyavi Residency brings Web3 builders into host cities one week before Devcon, ETHGlobal, and major ETH conferences to co-build open-source solutions to local civic challenges."
+  />
+  <meta property="og:title" content="Plyavi Residency — Arrive Early. Build With the City." />
+  <meta
+    property="og:description"
+    content="A 7-day pre-conference Web3 builder residency solving real host-country challenges before Devcon, ETHGlobal, and flagship ETH events."
+  />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Status Ribbon -->
+  <div class="top-ribbon">
+    <div class="container ribbon-inner">
+      <div class="ribbon-left">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="mono-label">WEEK -1 PROTOCOL · PRE-CONFERENCE CIVIC RESIDENCY</span>
+      </div>
+      <div class="ribbon-right mono-label">
+        DEVCON · ETHGLOBAL · ETHCC · REGIONAL ETHCONFS
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Plyavi Residency Home">
+        <img src="assets/favicon.svg" alt="" class="brand-mark" width="34" height="34" />
+        <span class="brand-text">
+          <span class="brand-name">PLYAVI</span>
+          <span class="brand-sub mono-label">RESIDENCY</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#thesis">Thesis</a>
+        <a href="#sprint">Week -1 Sprint</a>
+        <a href="#circuits">Host Circuits</a>
+        <a href="#tracks">Problem Tracks</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" data-open-modal="partner">
+          Propose Local Issue
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" data-open-modal="builder">
+          Apply for Cohort
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menuToggle"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#thesis" class="mobile-link">Thesis</a>
+        <a href="#sprint" class="mobile-link">Week -1 Sprint</a>
+        <a href="#circuits" class="mobile-link">Host Circuits</a>
+        <a href="#tracks" class="mobile-link">Problem Tracks</a>
+        <a href="#faq" class="mobile-link">FAQ</a>
+        <div class="mobile-drawer-cta">
+          <button type="button" class="btn btn-primary" data-open-modal="builder">
+            Apply as Builder
+          </button>
+          <button type="button" class="btn btn-outline" data-open-modal="partner">
+            Propose a Local Issue
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow mono-label">
+            <span class="tag-pill">T-07 DAYS BEFORE MAIN EVENT</span>
+            <span>GLOBAL ETHCONFS → LOCAL IMPACT</span>
+          </div>
+
+          <h1 class="hero-title">
+            Arrive a week early.
+            <em>Solve for the city</em>
+            that hosts us.
+          </h1>
+
+          <p class="hero-lead">
+            Every year, thousands of Web3 builders fly into host nations for
+            <strong>Devcon</strong>, <strong>ETHGlobal</strong>, and flagship ETH conferences.
+            <strong>Plyavi Residency</strong> lands <strong>7 days earlier</strong>—embedding
+            protocol engineers and local civic partners in-country to ship open-source tools for
+            real national and municipal challenges before the conference begins.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="btn btn-primary btn-lg" data-open-modal="builder">
+              Apply for Next Residency
+              <span aria-hidden="true">→</span>
+            </button>
+            <button type="button" class="btn btn-outline btn-lg" data-open-modal="partner">
+              Submit a Host-Country Issue
+            </button>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <span class="metric-val mono-label">DAY -07 → 00</span>
+              <span class="metric-desc">Pre-conference deep build sprint</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val mono-label">100% OSS</span>
+              <span class="metric-desc">Public-goods code licensed for local ownership</span>
+            </div>
+            <div class="metric-item">
+              <span class="metric-val mono-label">CO-BUILT</span>
+              <span class="metric-desc">Scoped with local NGOs, researchers &amp; cities</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <figure class="editorial-frame">
+            <div class="frame-header mono-label">
+              <span>FIELD STUDIO // HOST CITY</span>
+              <span>ARCHIVE EDITION 01</span>
+            </div>
+            <div class="frame-media" id="heroMediaBox">
+              <img
+                src="assets/hero-courtyard.jpg"
+                alt="Builders, architects, and local researchers collaborating around blueprints in a sunlit brutalist residency studio overlooking a global city"
+                class="hero-img"
+                id="heroArtwork"
+              />
+              <div class="frame-overlay-badge mono-label">
+                <span>WEEK -1 SPRINT</span>
+                <strong>LOCAL CONTEXT FIRST</strong>
+              </div>
+            </div>
+            <figcaption class="frame-caption">
+              <span class="mono-label">FORMAT</span>
+              <span>
+                15–25 fellows · Shared residency house · Local civic partner briefings · Live field
+                testing before conference week opens.
+              </span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Thesis Section -->
+    <section class="section section-alt" id="thesis">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="kicker mono-label">01 // THE PLYAVI THESIS</span>
+            <h2>From parachute conferences to rooted public goods.</h2>
+          </div>
+          <p class="section-intro">
+            Web3 gatherings bring extraordinary technical density to a host country for five days,
+            then leave behind hotel receipts and panel recordings. Flipping the sequence—arriving
+            one week early—turns conference gravity into civic infrastructure.
+          </p>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="compare-card compare-old">
+            <div class="compare-tag mono-label">CONVENTIONAL ETHCONF WEEK</div>
+            <h3>Fly in. Demo to peers. Fly out.</h3>
+            <ul class="clean-list">
+              <li>Solutions designed in isolation from host-country constraints</li>
+              <li>Hackathon projects abandoned right after judging on Sunday</li>
+              <li>Local NGOs, municipalities, and communities rarely in the room</li>
+              <li>High noise, side-event fatigue, shallow interaction with the city</li>
+            </ul>
+          </article>
+
+          <article class="compare-card compare-new">
+            <div class="compare-tag mono-label">PLYAVI WEEK -1 MODEL</div>
+            <h3>Land early. Listen locally. Ship open rails.</h3>
+            <ul class="clean-list">
+              <li>Problem briefs co-authored 8 weeks ahead with host-country organizations</li>
+              <li>7 uninterrupted days of focused building before conference crowds arrive</li>
+              <li>Field-tested mid-week with real local users, low-end devices &amp; local languages</li>
+              <li>Showcased during Devcon / ETHGlobal to connect local teams to global grants</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-num mono-label">P01</span>
+            <h3>Local Issue Sovereignty</h3>
+            <p>
+              We do not invent problems for a country. Host civic collectives, researchers, and
+              grassroots builders define the bottlenecks—from flood-relief transparency to
+              cross-border remittance fees—and retain governance over every tool shipped.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num mono-label">P02</span>
+            <h3>Pragmatic Cryptography</h3>
+            <p>
+              Only put on-chain what genuinely needs credibly neutral verification, privacy, or
+              borderless settlement. Everything else uses resilient, offline-tolerant,
+              human-centered web and mobile engineering.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num mono-label">P03</span>
+            <h3>Conference Launchpad</h3>
+            <p>
+              When Devcon or ETHGlobal opens on Day 00, Plyavi fellows don’t just attend—they
+              host a live City Demo &amp; Public Goods Roundtable bridging local partners with L2
+              grants, security auditors, and protocol stewards.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Week -1 Interactive Sprint Blueprint -->
+    <section class="section" id="sprint">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="kicker mono-label">02 // THE 7-DAY CADENCE</span>
+            <h2>Inside Week -1: Day -07 to Conference Kickoff.</h2>
+          </div>
+          <p class="section-intro">
+            Every Plyavi cohort follows a disciplined 7-day residency cadence designed to move from
+            grounded civic listening to a field-tested deployment by the time main-event badges are
+            picked up.
+          </p>
+        </div>
+
+        <div class="sprint-shell">
+          <div class="sprint-tabs" role="tablist" aria-label="Week -1 Sprint Schedule">
+            <!-- Populated and controlled cleanly via JS, with static fallback buttons -->
+            <button type="button" class="sprint-tab active" role="tab" aria-selected="true" data-day="-07">
+              <span class="mono-label">DAY -07</span>
+              <strong>Arrival &amp; Field Walk</strong>
+            </button>
+            <button type="button" class="sprint-tab" role="tab" aria-selected="false" data-day="-06">
+              <span class="mono-label">DAY -06</span>
+              <strong>Constraint Mapping</strong>
+            </button>
+            <button type="button" class="sprint-tab" role="tab" aria-selected="false" data-day="-05">
+              <span class="mono-label">DAY -05</span>
+              <strong>Core Protocol Sprint</strong>
+            </button>
+            <button type="button" class="sprint-tab" role="tab" aria-selected="false" data-day="-04">
+              <span class="mono-label">DAY -04</span>
+              <strong>Mid-Week Field Test</strong>
+            </button>
+            <button type="button" class="sprint-tab" role="tab" aria-selected="false" data-day="-03">
+              <span class="mono-label">DAY -03</span>
+              <strong>Localization &amp; UX</strong>
+            </button>
+            <button type="button" class="sprint-tab" role="tab" aria-selected="false" data-day="-02">
+              <span class="mono-label">DAY -02</span>
+              <strong>Handoff &amp; Docs</strong>
+            </button>
+            <button type="button" class="sprint-tab" role="tab" aria-selected="false" data-day="-01">
+              <span class="mono-label">DAY -01</span>
+              <strong>Local Partner Demo</strong>
+            </button>
+            <button type="button" class="sprint-tab" role="tab" aria-selected="false" data-day="00">
+              <span class="mono-label">DAY 00</span>
+              <strong>ETHConf Launch</strong>
+            </button>
+          </div>
+
+          <div class="sprint-detail" id="sprintDetail" aria-live="polite">
+            <div class="sprint-detail-top">
+              <span class="badge-verdigris mono-label" id="sprintDayCode">DAY -07 // IMMERSION</span>
+              <span class="mono-label" id="sprintMilestone">DELIVERABLE: PROBLEM CHARTER</span>
+            </div>
+            <h3 id="sprintTitle">Arrival, Neighborhood Immersion &amp; Host Partner Roundtable</h3>
+            <p id="sprintSummary">
+              Fellows move into the residency house seven days before the main conference. Instead
+              of a hackathon pitch night, local NGOs, municipal researchers, and grassroots
+              organizers lead field walks and walk through the real human, legal, and connectivity
+              constraints behind each issue.
+            </p>
+            <div class="sprint-blocks">
+              <div class="sprint-block">
+                <span class="mono-label">MORNING</span>
+                <p id="sprintMorning">City briefing, neighborhood site visits, and stakeholder interviews.</p>
+              </div>
+              <div class="sprint-block">
+                <span class="mono-label">AFTERNOON</span>
+                <p id="sprintAfternoon">Squad formation pairing local domain leads with protocol &amp; UI builders.</p>
+              </div>
+              <div class="sprint-block">
+                <span class="mono-label">EVENING</span>
+                <p id="sprintEvening">Communal dinner + open problem charter sign-off with host partners.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Host Circuits & Upcoming Editions -->
+    <section class="section section-dark" id="circuits">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="kicker mono-label">03 // HOST CONFERENCE CIRCUITS</span>
+            <h2>Where Plyavi embeds before the main stage opens.</h2>
+          </div>
+          <p class="section-intro">
+            Select a conference circuit to inspect how Plyavi tailors its Week -1 cohort,
+            infrastructure stack, and civic problem scope to the host region.
+          </p>
+        </div>
+
+        <div class="circuit-layout">
+          <div class="circuit-selector" role="tablist" aria-label="Residency Conference Circuits">
+            <button type="button" class="circuit-btn active" data-circuit="devcon">
+              <span class="mono-label">CIRCUIT 01 · FLAGSHIP</span>
+              <strong>Devcon Residency</strong>
+              <span class="circuit-sub">Host Regions: LatAm &amp; Southeast Asia</span>
+            </button>
+            <button type="button" class="circuit-btn" data-circuit="ethglobal">
+              <span class="mono-label">CIRCUIT 02 · HACKATHON PRE-SPRINT</span>
+              <strong>ETHGlobal Week -1</strong>
+              <span class="circuit-sub">Global Hubs: Bangkok, Brussels, Taipei, SF</span>
+            </button>
+            <button type="button" class="circuit-btn" data-circuit="ethcc">
+              <span class="mono-label">CIRCUIT 03 · EUROPEAN CIVIC</span>
+              <strong>EthCC &amp; EU Summits</strong>
+              <span class="circuit-sub">Host Regions: Brussels, Cannes, Berlin</span>
+            </button>
+            <button type="button" class="circuit-btn" data-circuit="regional">
+              <span class="mono-label">CIRCUIT 04 · EMERGING CORRIDORS</span>
+              <strong>ETHKenya / ETHIndia / ETHLatam</strong>
+              <span class="circuit-sub">Mobile-First &amp; Grassroots Public Goods</span>
+            </button>
+          </div>
+
+          <div class="circuit-dossier" id="circuitDossier" aria-live="polite">
+            <div class="dossier-head">
+              <div>
+                <span class="mono-label dossier-coord" id="circuitCoord">ARCHETYPE // DEVCON WEEK -1</span>
+                <h3 id="circuitName">Devcon Host-Nation Civic Sprint</h3>
+              </div>
+              <span class="dossier-status mono-label" id="circuitStatus">APPLICATIONS OPEN FOR FELLOWS &amp; LOCAL LEADS</span>
+            </div>
+
+            <p class="dossier-desc" id="circuitDesc">
+              Anchored one week prior to the Ethereum Foundation's Devcon, this flagship 25-person
+              residency brings protocol architects and local civic technologists together to address
+              high-impact national bottlenecks—from inflation-resilient community savings to
+              transparent disaster-relief disbursement.
+            </p>
+
+            <div class="dossier-specs">
+              <div class="spec-box">
+                <span class="mono-label">PRE-EVENT WINDOW</span>
+                <strong id="circuitWindow">T-07 to T-01 before Devcon Day 1</strong>
+              </div>
+              <div class="spec-box">
+                <span class="mono-label">COHORT COMPOSITION</span>
+                <strong id="circuitCohort">15 Global Fellows + 10 Local Builders &amp; NGOs</strong>
+              </div>
+              <div class="spec-box">
+                <span class="mono-label">PRIORITY COUNTRY ISSUES</span>
+                <strong id="circuitIssues">Inflation hedging, informal merchant rails, climate aid</strong>
+              </div>
+              <div class="spec-box">
+                <span class="mono-label">TECHNICAL CONSTRAINTS</span>
+                <strong id="circuitConstraints">Sub-cent L2 fees, local fiat ramps, offline/SMS fallback</strong>
+              </div>
+            </div>
+
+            <div class="dossier-footer">
+              <div class="stack-pills" id="circuitTags">
+                <span class="stack-pill mono-label">Account Abstraction</span>
+                <span class="stack-pill mono-label">ZK Attestations</span>
+                <span class="stack-pill mono-label">Local Stablecoin Rails</span>
+                <span class="stack-pill mono-label">Open Civic APIs</span>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" data-open-modal="builder" id="circuitApplyBtn">
+                Apply for Devcon Cohort →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Tracks -->
+    <section class="section" id="tracks">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="kicker mono-label">04 // HOST-COUNTRY PROBLEM TRACKS</span>
+            <h2>Real challenges scoped for 7-day shippable impact.</h2>
+          </div>
+          <p class="section-intro">
+            Before every residency, our local advisory circle curates concrete problem briefs.
+            Filter by civic domain and inspect the 7-day build scope.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter problem tracks by domain">
+          <button type="button" class="filter-chip active" data-filter="all">All Tracks (6)</button>
+          <button type="button" class="filter-chip" data-filter="finance">Financial Inclusion</button>
+          <button type="button" class="filter-chip" data-filter="governance">Civic Governance</button>
+          <button type="button" class="filter-chip" data-filter="climate">Climate &amp; Relief</button>
+          <button type="button" class="filter-chip" data-filter="infra">Local Infrastructure</button>
+        </div>
+
+        <div class="tracks-grid" id="tracksGrid">
+          <!-- Rendered / enhanced via JS, semantic cards present in HTML -->
+          <article class="track-card" data-category="climate" data-track-id="flood-aid">
+            <div class="track-top">
+              <span class="track-code mono-label">TRK-01 // CLIMATE &amp; RELIEF</span>
+              <span class="track-region mono-label">SE ASIA &amp; COASTAL CITIES</span>
+            </div>
+            <h3>Parametric Flood &amp; Disaster Mutual Aid</h3>
+            <p>
+              Instant, tamper-resistant micro-disbursements to affected households triggered by
+              verified local weather gauges—cutting weeks of bureaucratic relief delay.
+            </p>
+            <div class="track-footer">
+              <span class="mono-label">7-DAY MVP: GAUGE ORACLE + VOUCHER CLAIM</span>
+              <button type="button" class="text-btn inspect-track-btn" data-track-id="flood-aid">
+                Inspect Brief →
+              </button>
+            </div>
+          </article>
+
+          <article class="track-card" data-category="finance" data-track-id="merchant-rails">
+            <div class="track-top">
+              <span class="track-code mono-label">TRK-02 // FINANCIAL INCLUSION</span>
+              <span class="track-region mono-label">LATAM &amp; EMERGING MARKETS</span>
+            </div>
+            <h3>Zero-Fee Local QR-to-Stablecoin Settlement</h3>
+            <p>
+              Let street vendors and neighborhood co-ops accept instant digital payments without
+              4% card fees or custody lock-in, paired with local off-ramp liquidity networks.
+            </p>
+            <div class="track-footer">
+              <span class="mono-label">7-DAY MVP: GASLESS POS + LOCAL RAMP</span>
+              <button type="button" class="text-btn inspect-track-btn" data-track-id="merchant-rails">
+                Inspect Brief →
+              </button>
+            </div>
+          </article>
+
+          <article class="track-card" data-category="governance" data-track-id="participatory-budget">
+            <div class="track-top">
+              <span class="track-code mono-label">TRK-03 // CIVIC GOVERNANCE</span>
+              <span class="track-region mono-label">MUNICIPALITIES &amp; EU CITIES</span>
+            </div>
+            <h3>Private Participatory City Budgeting</h3>
+            <p>
+              Coercion-resistant quadratic voting for neighborhood public-works allocations using
+              ZK residency proofs—so citizens vote openly without political retaliation.
+            </p>
+            <div class="track-footer">
+              <span class="mono-label">7-DAY MVP: ZK-ID + MACI BALLOT UI</span>
+              <button type="button" class="text-btn inspect-track-btn" data-track-id="participatory-budget">
+                Inspect Brief →
+              </button>
+            </div>
+          </article>
+
+          <article class="track-card" data-category="infra" data-track-id="tender-watch">
+            <div class="track-top">
+              <span class="track-code mono-label">TRK-04 // LOCAL INFRASTRUCTURE</span>
+              <span class="track-region mono-label">GLOBAL MUNICIPALITIES</span>
+            </div>
+            <h3>Public Procurement &amp; Milestone Watch</h3>
+            <p>
+              Cryptographically timestamped civic portal linking municipal infrastructure contracts
+              to citizen photo attestations and milestone-gated escrow releases.
+            </p>
+            <div class="track-footer">
+              <span class="mono-label">7-DAY MVP: ATTESTATION LEDGER + MAP</span>
+              <button type="button" class="text-btn inspect-track-btn" data-track-id="tender-watch">
+                Inspect Brief →
+              </button>
+            </div>
+          </article>
+
+          <article class="track-card" data-category="finance" data-track-id="rosca-circles">
+            <div class="track-top">
+              <span class="track-code mono-label">TRK-05 // FINANCIAL INCLUSION</span>
+              <span class="track-region mono-label">AFRICA &amp; SOUTH ASIA</span>
+            </div>
+            <h3>Digital ROSCA &amp; Community Credit Circles</h3>
+            <p>
+              Modernize trusted neighborhood savings circles (Chamas, Tandas, Chit Funds) with
+              social recovery, transparent payout queues, and verifiable credit history.
+            </p>
+            <div class="track-footer">
+              <span class="mono-label">7-DAY MVP: SAFE MULTISIG + MOBILE PWA</span>
+              <button type="button" class="text-btn inspect-track-btn" data-track-id="rosca-circles">
+                Inspect Brief →
+              </button>
+            </div>
+          </article>
+
+          <article class="track-card" data-category="climate" data-track-id="air-water-depin">
+            <div class="track-top">
+              <span class="track-code mono-label">TRK-06 // CLIMATE &amp; RELIEF</span>
+              <span class="track-region mono-label">URBAN INDUSTRIAL CORRIDORS</span>
+            </div>
+            <h3>Citizen Air &amp; Water Quality Attestation</h3>
+            <p>
+              Low-cost community sensors signing tamper-proof environmental telemetry directly to
+              public dashboards—giving journalists and residents undeniable air/water records.
+            </p>
+            <div class="track-footer">
+              <span class="mono-label">7-DAY MVP: SIGNED SENSOR FEED + ARCHIVE</span>
+              <button type="button" class="text-btn inspect-track-btn" data-track-id="air-water-depin">
+                Inspect Brief →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Roles & Participation -->
+    <section class="section section-alt" id="participate">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="kicker mono-label">05 // JOIN THE RESIDENCY</span>
+            <h2>Three roles that make Week -1 work.</h2>
+          </div>
+          <p class="section-intro">
+            Plyavi is intentionally small and high-trust. Every cohort blends visiting Web3
+            engineers with host-country practitioners and public-goods stewards.
+          </p>
+        </div>
+
+        <div class="roles-grid">
+          <article class="role-card">
+            <div class="role-badge mono-label">01 · BUILDER FELLOWS</div>
+            <h3>Engineers, Cryptographers &amp; Product Designers</h3>
+            <p>
+              Already flying in for Devcon, ETHGlobal, or a regional ETH summit? Arrive 7 days
+              early. Live alongside 20 peers and ship open-source tools grounded in real human needs.
+            </p>
+            <ul class="role-bullets">
+              <li>Shared residency workspace &amp; subsidized housing options</li>
+              <li>Direct introductions to local NGOs and pilot users</li>
+              <li>Demo slot during Conference Week Public Goods Showcase</li>
+            </ul>
+            <button type="button" class="btn btn-primary" data-open-modal="builder">
+              Apply as Builder
+            </button>
+          </article>
+
+          <article class="role-card">
+            <div class="role-badge mono-label">02 · HOST-COUNTRY PARTNERS</div>
+            <h3>Local NGOs, Civic Labs &amp; Community Leaders</h3>
+            <p>
+              You know the real bottlenecks in your city. Bring a concrete civic, economic, or
+              environmental problem and co-direct a dedicated engineering squad during Week -1.
+            </p>
+            <ul class="role-bullets">
+              <li>Zero technical jargon required to submit an issue brief</li>
+              <li>100% open-source handoff and local maintainer training</li>
+              <li>Post-residency connection to Ethereum public-goods grants</li>
+            </ul>
+            <button type="button" class="btn btn-outline" data-open-modal="partner">
+              Submit a Local Issue
+            </button>
+          </article>
+
+          <article class="role-card">
+            <div class="role-badge mono-label">03 · ECOSYSTEM STEWARDS</div>
+            <h3>Foundations, L2s &amp; Public Goods DAOs</h3>
+            <p>
+              Redirect conference side-event budgets into tangible civic prototypes. Fund travel
+              stipends for local builders, residency houses, and micro-grants for shipped tools.
+            </p>
+            <ul class="role-bullets">
+              <li>Sponsor a specific Host-Country Problem Track</li>
+              <li>Provide technical mentors &amp; deployment infrastructure</li>
+              <li>Transparent public-goods impact report post-conference</li>
+            </ul>
+            <button type="button" class="btn btn-outline" data-open-modal="sponsor">
+              Partner With Plyavi
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container faq-layout">
+        <div class="faq-left">
+          <span class="kicker mono-label">06 // QUESTIONS &amp; ETHOS</span>
+          <h2>How we avoid "parachute tech" and ship work that lasts.</h2>
+          <p>
+            Good intentions aren't enough when deploying software into civic contexts. Here is how
+            Plyavi structures accountability before, during, and after every residency.
+          </p>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <details class="faq-item" open>
+            <summary>Why arrive exactly one week before Devcon or ETHGlobal?</summary>
+            <div class="faq-body">
+              <p>
+                During the main conference week, everyone's calendar is fragmented across talks,
+                dinners, and side events. Arriving at <strong>Day -07</strong> locks in seven quiet,
+                high-focus days while flights are already justified—and lets teams finish a real
+                prototype in time to showcase and secure follow-on grants while the global ecosystem
+                is in town.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>How do you make sure solutions actually fit the host country?</summary>
+            <div class="faq-body">
+              <p>
+                Every cohort starts scoping 6–8 weeks before arrival with local NGOs, university
+                labs, and grassroots organizers in that country. Half of our seats are reserved for
+                local developers and domain experts so solutions reflect local languages, mobile
+                hardware, regulations, and social trust—not Silicon Valley assumptions.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>What happens to the code after the 7 days end?</summary>
+            <div class="faq-body">
+              <p>
+                Everything built at Plyavi Residency is released under permissive open-source
+                licenses (MIT / Apache-2.0) with reproducible deployment guides. Before Day 00,
+                teams pair with local technical stewards and apply to ecosystem public-goods funding
+                rounds (Gitcoin, Octant, RetroPGF, regional L2 grants) to sustain maintenance.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Do builders have to use blockchain for every part of the project?</summary>
+            <div class="faq-body">
+              <p>
+                No. In fact, we actively discourage unnecessary on-chain complexity. Web3 primitives
+                are used strictly where they create clear civic leverage—such as censorship-resistant
+                whistleblowing, zero-knowledge voting privacy, transparent aid escrow, or
+                low-fee cross-border settlement.
+              </p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Are housing and travel covered for accepted fellows?</summary>
+            <div class="faq-body">
+              <p>
+                Plyavi covers shared residency workspace, communal meals, and host-partner field
+                logistics for all fellows. Need-based housing and travel stipends—prioritized for
+                local and emerging-market builders—are funded through our ecosystem steward pool.
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing CTA Banner -->
+    <section class="cta-banner">
+      <div class="container cta-inner">
+        <div>
+          <span class="mono-label cta-kicker">NEXT COHORT PLANNING UNDERWAY</span>
+          <h2>Heading to Devcon, ETHGlobal, or your regional ETHConf?</h2>
+          <p>
+            Book your flight seven days earlier—or bring us a local challenge in your city that
+            deserves open, public-goods engineering.
+          </p>
+        </div>
+        <div class="cta-buttons">
+          <button type="button" class="btn btn-primary btn-lg" data-open-modal="builder">
+            Apply as Fellow
+          </button>
+          <button type="button" class="btn btn-light btn-lg" data-open-modal="partner">
+            Propose a City Issue
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <img src="assets/favicon.svg" alt="" class="brand-mark" width="30" height="30" />
+          <span class="brand-text">
+            <span class="brand-name">PLYAVI</span>
+            <span class="brand-sub mono-label">RESIDENCY</span>
+          </span>
+        </div>
+        <p class="footer-tagline">
+          A traveling Week -1 Web3 civic residency turning flagship conference weeks into lasting
+          host-country infrastructure.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <span class="mono-label footer-heading">NAVIGATE</span>
+        <a href="#thesis">The Thesis</a>
+        <a href="#sprint">Week -1 Cadence</a>
+        <a href="#circuits">Host Circuits</a>
+        <a href="#tracks">Problem Tracks</a>
+      </div>
+
+      <div class="footer-col">
+        <span class="mono-label footer-heading">INVOLVEMENT</span>
+        <button type="button" class="footer-link-btn" data-open-modal="builder">Builder Fellowship</button>
+        <button type="button" class="footer-link-btn" data-open-modal="partner">Local Civic Partners</button>
+        <button type="button" class="footer-link-btn" data-open-modal="sponsor">Ecosystem Stewards</button>
+        <a href="#faq">Ethos &amp; FAQ</a>
+      </div>
+
+      <div class="footer-col">
+        <span class="mono-label footer-heading">DISPATCH</span>
+        <p class="footer-note">
+          Open-source public goods · MIT Licensed · Coordinate with local organizers before every
+          major ETH conference.
+        </p>
+        <span class="mono-label footer-stamp">STATUS // ACCEPTING COHORT APPLICATIONS</span>
+      </div>
+    </div>
+
+    <div class="container footer-bottom mono-label">
+      <span>© 2026 PLYAVI RESIDENCY · BUILT FOR HOST CITIES</span>
+      <span>DAY -07 → DAY 00</span>
+    </div>
+  </footer>
+
+  <!-- Track Brief Inspection Drawer / Modal -->
+  <div class="modal-backdrop" id="trackModal" hidden role="dialog" aria-modal="true" aria-labelledby="trackModalTitle">
+    <div class="modal-panel modal-panel-wide">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label modal-kicker" id="trackModalCode">TRK-01 // PROBLEM BRIEF</span>
+          <h2 id="trackModalTitle">Track Title</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="trackModal" aria-label="Close problem brief">
+          ×
+        </button>
+      </div>
+      <div class="modal-body track-brief-body">
+        <div class="brief-section">
+          <span class="mono-label">LOCAL REALITY &amp; PROBLEM STATEMENT</span>
+          <p id="trackModalProblem"></p>
+        </div>
+        <div class="brief-grid">
+          <div class="brief-box">
+            <span class="mono-label">WHY WEB3 HELPS (PRAGMATIC SCOPE)</span>
+            <p id="trackModalWhy"></p>
+          </div>
+          <div class="brief-box">
+            <span class="mono-label">7-DAY MVP DELIVERABLE</span>
+            <p id="trackModalMvp"></p>
+          </div>
+        </div>
+        <div class="brief-section">
+          <span class="mono-label">IDEAL SQUAD ROLES</span>
+          <div class="stack-pills" id="trackModalRoles"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-close-modal="trackModal">Close</button>
+        <button type="button" class="btn btn-primary" id="applyToTrackBtn">
+          Apply to Build This Track →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Multi-Role Application Modal -->
+  <div class="modal-backdrop" id="applyModal" hidden role="dialog" aria-modal="true" aria-labelledby="applyModalTitle">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <span class="mono-label modal-kicker">PLYAVI RESIDENCY INTAKE</span>
+          <h2 id="applyModalTitle">Join Week -1</h2>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="applyModal" aria-label="Close application modal">
+          ×
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Application type">
+        <button type="button" class="modal-tab active" data-modal-tab="builder" role="tab" aria-selected="true">
+          Builder Fellow
+        </button>
+        <button type="button" class="modal-tab" data-modal-tab="partner" role="tab" aria-selected="false">
+          Local Issue / NGO
+        </button>
+        <button type="button" class="modal-tab" data-modal-tab="sponsor" role="tab" aria-selected="false">
+          Steward / Sponsor
+        </button>
+      </div>
+
+      <form id="applicationForm" class="modal-body" novalidate>
+        <!-- Builder Fields -->
+        <div class="form-pane" data-pane="builder">
+          <div class="form-row">
+            <label>
+              <span>Full Name *</span>
+              <input type="text" name="builderName" placeholder="e.g., Mateo Alvarez" required />
+            </label>
+            <label>
+              <span>Email or Telegram / Farcaster *</span>
+              <input type="text" name="builderContact" placeholder="mateo@domain.xyz / @mateo" required />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              <span>Primary Craft *</span>
+              <select name="builderRole">
+                <option value="Protocol / Smart Contracts">Protocol / Smart Contracts</option>
+                <option value="Full-Stack / Mobile PWA">Full-Stack / Mobile PWA</option>
+                <option value="ZK / Privacy / Identity">ZK / Privacy / Identity</option>
+                <option value="Civic Product Designer / UX">Civic Product Designer / UX</option>
+                <option value="Local Field Researcher">Local Field Researcher</option>
+              </select>
+            </label>
+            <label>
+              <span>Target ETHConf Circuit *</span>
+              <select name="builderCircuit">
+                <option value="Devcon Week -1">Devcon Week -1</option>
+                <option value="ETHGlobal Flagship Week -1">ETHGlobal Flagship Week -1</option>
+                <option value="EthCC / European Civic">EthCC / European Civic</option>
+                <option value="Regional (ETHKenya / ETHIndia / ETHLatam)">Regional ETHConf</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            <span>GitHub, Portfolio, or Shipped Public Goods Link *</span>
+            <input type="url" name="builderLink" placeholder="https://github.com/..." required />
+          </label>
+          <label>
+            <span>Which host-country problem do you want to work on during Week -1? *</span>
+            <textarea
+              name="builderPitch"
+              rows="3"
+              placeholder="Share the civic or infrastructure issue you care about and what you could ship in 7 days..."
+              required
+            ></textarea>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" name="builderEarly" checked />
+            <span>I can commit to arriving 7 full days before the main conference starts.</span>
+          </label>
+        </div>
+
+        <!-- Partner Fields -->
+        <div class="form-pane" data-pane="partner" hidden>
+          <div class="form-row">
+            <label>
+              <span>Organization / Collective Name *</span>
+              <input type="text" name="partnerOrg" placeholder="e.g., Buenos Aires Open Civic Lab" />
+            </label>
+            <label>
+              <span>Host Country &amp; City *</span>
+              <input type="text" name="partnerCity" placeholder="e.g., Buenos Aires, Argentina" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              <span>Contact Person &amp; Email *</span>
+              <input type="text" name="partnerContact" placeholder="Name · email@org.org" />
+            </label>
+            <label>
+              <span>Nearest Major ETH Event</span>
+              <select name="partnerEvent">
+                <option value="Devcon">Devcon</option>
+                <option value="ETHGlobal">ETHGlobal</option>
+                <option value="EthCC">EthCC</option>
+                <option value="Regional ETHConf">Regional ETHConf</option>
+              </select>
+            </label>
+          </div>
+          <label>
+            <span>Describe the local issue in your country/city *</span>
+            <textarea
+              name="partnerIssue"
+              rows="3"
+              placeholder="Who faces this problem daily, and what currently blocks a solution?"
+            ></textarea>
+          </label>
+          <label>
+            <span>What would a successful 7-day open-source prototype unlock for your community?</span>
+            <textarea
+              name="partnerOutcome"
+              rows="2"
+              placeholder="e.g., Faster flood aid verification, transparent municipal tender tracking..."
+            ></textarea>
+          </label>
+        </div>
+
+        <!-- Sponsor / Steward Fields -->
+        <div class="form-pane" data-pane="sponsor" hidden>
+          <div class="form-row">
+            <label>
+              <span>Foundation / Protocol / DAO *</span>
+              <input type="text" name="sponsorOrg" placeholder="e.g., Public Goods Guild" />
+            </label>
+            <label>
+              <span>Contact Email / Handle *</span>
+              <input type="text" name="sponsorContact" placeholder="grants@protocol.org" />
+            </label>
+          </div>
+          <label>
+            <span>How would you like to support Week -1?</span>
+            <select name="sponsorSupport">
+              <option value="Sponsor a Host-Country Problem Track">Sponsor a Host-Country Problem Track</option>
+              <option value="Fund Local Builder Housing & Travel Stipends">Fund Local Builder Housing &amp; Travel Stipends</option>
+              <option value="Co-host Residency House + Day 00 Showcase">Co-host Residency House + Day 00 Showcase</option>
+              <option value="Provide Technical Mentors & Grants Pool">Provide Technical Mentors &amp; Grants Pool</option>
+            </select>
+          </label>
+          <label>
+            <span>Notes &amp; Target Conference</span>
+            <textarea
+              name="sponsorNotes"
+              rows="3"
+              placeholder="Tell us which upcoming Devcon, ETHGlobal, or regional summit you want to back..."
+            ></textarea>
+          </label>
+        </div>
+
+        <p class="form-error" id="formError" role="alert" hidden></p>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" data-close-modal="applyModal">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="submitApplicationBtn">
+            Generate Application Dossier →
+          </button>
+        </div>
+      </form>
+
+      <!-- Submission Receipt State -->
+      <div class="modal-body receipt-pane" id="receiptPane" hidden>
+        <div class="receipt-badge mono-label">APPLICATION RECORD PREPARED</div>
+        <h3>Ready for Cohort Review</h3>
+        <p>
+          Your Plyavi Residency submission has been validated and formatted below. Copy your
+          structured brief to send directly via email or intake channel—or connect a webhook in
+          <code>app.js</code> for live server submission.
+        </p>
+        <pre class="receipt-preview" id="receiptPreview"></pre>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="resetApplicationBtn">Edit / New Entry</button>
+          <button type="button" class="btn btn-primary" id="copyReceiptBtn">Copy Dossier JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
