@@ -1,5 +1,5 @@
 /* ==========================================================================
-   PLYAVI RESIDENCY — Interactive UI Controller
+   PLYAVI RESIDENCY — Interactive UI Controller (ETHGlobal Flow)
    ========================================================================== */
 
 (function () {
@@ -14,7 +14,7 @@
       milestone: 'DELIVERABLE: PROBLEM CHARTER',
       title: 'Arrival, Neighborhood Immersion & Host Partner Roundtable',
       summary:
-        'Fellows move into the residency house seven days before the main conference. Instead of a hackathon pitch night, local NGOs, municipal researchers, and grassroots organizers lead field walks and walk through the real human, legal, and connectivity constraints behind each issue.',
+        'Fellows move into the residency house seven days before the main conference. Local NGOs, municipal researchers, and grassroots organizers lead field walks and walk through the real human, legal, and connectivity constraints behind each issue.',
       morning: 'City briefing, neighborhood site visits, and stakeholder interviews.',
       afternoon: 'Squad formation pairing local domain leads with protocol & UI builders.',
       evening: 'Communal dinner + open problem charter sign-off with host partners.'
@@ -96,56 +96,48 @@
      ------------------------------------------------------------------------ */
   const CIRCUITS = {
     devcon: {
-      coord: 'ARCHETYPE // DEVCON WEEK -1',
-      name: 'Devcon Host-Nation Civic Sprint',
-      status: 'APPLICATIONS OPEN FOR FELLOWS & LOCAL LEADS',
+      coord: 'FEATURED CIRCUIT // DEVCON WEEK -1',
+      name: 'Plyavi × Devcon Host-Nation Week -1',
       desc: "Anchored one week prior to the Ethereum Foundation's Devcon, this flagship 25-person residency brings protocol architects and local civic technologists together to address high-impact national bottlenecks—from inflation-resilient community savings to transparent disaster-relief disbursement.",
       window: 'T-07 to T-01 before Devcon Day 1',
       cohort: '15 Global Fellows + 10 Local Builders & NGOs',
       issues: 'Inflation hedging, informal merchant rails, climate aid',
       constraints: 'Sub-cent L2 fees, local fiat ramps, offline/SMS fallback',
       tags: ['Account Abstraction', 'ZK Attestations', 'Local Stablecoin Rails', 'Open Civic APIs'],
-      selectValue: 'Devcon Week -1',
-      ctaText: 'Apply for Devcon Cohort →'
+      selectValue: 'Devcon Week -1'
     },
     ethglobal: {
-      coord: 'ARCHETYPE // ETHGLOBAL PRE-SPRINT',
-      name: 'ETHGlobal Host-City Pre-Hackathon Residency',
-      status: 'COHORT PLANNING · GLOBAL ROTATION',
-      desc: 'Before ETHGlobal hackathons kick off on Friday night, Plyavi convenes a focused 7-day residency in cities like Bangkok, Brussels, Taipei, or San Francisco—turning local civic briefs into open-source SDKs and live public-goods bounties that hackathon teams can also extend.',
+      coord: 'CIRCUIT 02 // ETHGLOBAL PRE-SPRINT',
+      name: 'ETHGlobal Flagship Week -1',
+      desc: 'Before ETHGlobal hackathons kick off on Friday night, Plyavi convenes a focused 7-day residency in hubs like Bangkok, Brussels, Taipei, Buenos Aires, or San Francisco—turning local civic briefs into open-source SDKs and community pilots.',
       window: '7 days leading up to ETHGlobal Friday Kickoff',
       cohort: '16 Builders + Local University & Civic Partners',
-      issues: 'Open city data, youth onboarding, cross-border creator/worker payouts',
+      issues: 'Open city data, youth onboarding, cross-border worker payouts',
       constraints: 'Rapid modular SDKs, bilingual docs, gasless onboarding',
       tags: ['Passkey Wallets', 'Attestation Schemas', 'Gasless Relayers', 'Public APIs'],
-      selectValue: 'ETHGlobal Flagship Week -1',
-      ctaText: 'Apply for ETHGlobal Cohort →'
+      selectValue: 'ETHGlobal Flagship Week -1'
     },
     ethcc: {
-      coord: 'ARCHETYPE // EUROPEAN CIVIC SUMMITS',
-      name: 'EthCC & European Municipal Commons Sprint',
-      status: 'PARTNER ISSUE SUBMISSIONS OPEN',
-      desc: 'Timed a week before EthCC and major European Ethereum gatherings, this residency works alongside civic labs, energy co-ops, and municipal transparency groups to prototype privacy-preserving governance and verifiable public procurement.',
+      coord: 'CIRCUIT 03 // EUROPEAN CIVIC',
+      name: 'EthCC & EU Municipal Commons',
+      desc: 'Timed a week before EthCC and European Ethereum summits, this residency partners with civic labs, energy co-ops, and municipal transparency groups to prototype privacy-preserving governance and verifiable public procurement.',
       window: 'T-07 to T-01 before EthCC Opening Day',
       cohort: '18 Fellows + European Civic Researchers',
       issues: 'Citizen assemblies, participatory budgeting, local energy co-ops',
       constraints: 'GDPR-aligned zero-knowledge proofs, eIDAS-friendly UX, audit trails',
       tags: ['ZK-ID / Semaphore', 'MACI Voting', 'GDPR Privacy', 'Cooperative Treasuries'],
-      selectValue: 'EthCC / European Civic',
-      ctaText: 'Apply for EthCC Cohort →'
+      selectValue: 'EthCC / European Civic'
     },
     regional: {
-      coord: 'ARCHETYPE // REGIONAL CORRIDORS',
-      name: 'ETHKenya / ETHIndia / ETHLatam Grassroots Week -1',
-      status: 'LOCAL CO-HOST APPLICATIONS OPEN',
-      desc: 'Designed around regional ETH conferences where mobile-first adoption meets urgent real-economy needs. Half or more of every regional cohort comes directly from local builder communities solving neighborhood credit, provenance, and civic verification.',
+      coord: 'CIRCUIT 04 // REGIONAL ETHCONFS',
+      name: 'ETHKenya · ETHIndia · ETHLatam Week -1',
+      desc: 'Designed around regional ETH conferences where mobile-first adoption meets urgent real-economy needs. Over 60% of seats come from local builder communities solving neighborhood credit, provenance, and civic verification.',
       window: '7 days prior to Regional ETHConf Opening',
-      cohort: '20 Builders (60%+ Regional & Local Fellows)',
+      cohort: '20+ Builders (60%+ Regional & Local Fellows)',
       issues: 'Digital ROSCAs, smallholder supply-chain proofs, public clinic records',
       constraints: 'USSD/SMS compatibility, low-RAM Android PWAs, mobile-money bridges',
       tags: ['Mobile-First PWA', 'Safe Multisig', 'SMS / USSD Bridge', 'Micro-Attestations'],
-      selectValue: 'Regional (ETHKenya / ETHIndia / ETHLatam)',
-      ctaText: 'Apply for Regional Cohort →'
+      selectValue: 'Regional (ETHKenya / ETHIndia / ETHLatam)'
     }
   };
 
@@ -187,7 +179,7 @@
       roles: ['ZK / Semaphore Engineer', 'Civic UX Researcher', 'Backend API Dev', 'Municipal Partner']
     },
     'tender-watch': {
-      code: 'TRK-04 // LOCAL INFRASTRUCTURE',
+      code: 'TRK-04 // INFRASTRUCTURE',
       title: 'Public Procurement & Milestone Watch',
       problem:
         'Citizens rarely have an accessible way to track whether funded street repairs, school renovations, or water lines actually hit promised milestones—while whistleblowers fear tampering or deletion of public records.',
@@ -222,7 +214,24 @@
   };
 
   /* ------------------------------------------------------------------------
-     4. Mobile Navigation Drawer
+     4. Shared Modal Helpers
+     ------------------------------------------------------------------------ */
+  function openModalElement(modalEl) {
+    if (!modalEl) return;
+    modalEl.removeAttribute('hidden');
+    document.body.classList.add('modal-open');
+  }
+
+  function closeModalElement(modalEl) {
+    if (!modalEl) return;
+    modalEl.setAttribute('hidden', '');
+    if (!document.querySelector('.modal-backdrop:not([hidden])')) {
+      document.body.classList.remove('modal-open');
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Mobile Navigation Drawer
      ------------------------------------------------------------------------ */
   const menuToggle = document.getElementById('menuToggle');
   const mobileDrawer = document.getElementById('mobileDrawer');
@@ -248,101 +257,81 @@
   }
 
   /* ------------------------------------------------------------------------
-     5. Sprint Schedule Switcher
+     6. Residencies Circuit Filter & Detail Modal
      ------------------------------------------------------------------------ */
-  const sprintTabs = document.querySelectorAll('.sprint-tab');
-  const sprintDayCode = document.getElementById('sprintDayCode');
-  const sprintMilestone = document.getElementById('sprintMilestone');
-  const sprintTitle = document.getElementById('sprintTitle');
-  const sprintSummary = document.getElementById('sprintSummary');
-  const sprintMorning = document.getElementById('sprintMorning');
-  const sprintAfternoon = document.getElementById('sprintAfternoon');
-  const sprintEvening = document.getElementById('sprintEvening');
+  const circuitFilterBtns = document.querySelectorAll('[data-circuit-filter]');
+  const residencyCards = document.querySelectorAll('[data-circuit-group]');
 
-  sprintTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const dayKey = tab.dataset.day;
-      const data = SPRINT_DAYS[dayKey];
-      if (!data) return;
+  circuitFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.circuitFilter;
+      circuitFilterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
 
-      sprintTabs.forEach((t) => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
+      residencyCards.forEach((card) => {
+        const groups = (card.dataset.circuitGroup || '').split(/\s+/);
+        if (target === 'all' || groups.includes(target)) {
+          card.removeAttribute('hidden');
+        } else {
+          card.setAttribute('hidden', '');
+        }
       });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-
-      sprintDayCode.textContent = data.code;
-      sprintMilestone.textContent = data.milestone;
-      sprintTitle.textContent = data.title;
-      sprintSummary.textContent = data.summary;
-      sprintMorning.textContent = data.morning;
-      sprintAfternoon.textContent = data.afternoon;
-      sprintEvening.textContent = data.evening;
     });
   });
 
-  /* ------------------------------------------------------------------------
-     6. Conference Circuit Switcher
-     ------------------------------------------------------------------------ */
-  const circuitButtons = document.querySelectorAll('.circuit-btn');
-  const circuitCoord = document.getElementById('circuitCoord');
-  const circuitName = document.getElementById('circuitName');
-  const circuitStatus = document.getElementById('circuitStatus');
-  const circuitDesc = document.getElementById('circuitDesc');
-  const circuitWindow = document.getElementById('circuitWindow');
-  const circuitCohort = document.getElementById('circuitCohort');
-  const circuitIssues = document.getElementById('circuitIssues');
-  const circuitConstraints = document.getElementById('circuitConstraints');
-  const circuitTags = document.getElementById('circuitTags');
-  const circuitApplyBtn = document.getElementById('circuitApplyBtn');
+  const circuitModal = document.getElementById('circuitModal');
+  const circuitModalCoord = document.getElementById('circuitModalCoord');
+  const circuitModalTitle = document.getElementById('circuitModalTitle');
+  const circuitModalDesc = document.getElementById('circuitModalDesc');
+  const circuitModalWindow = document.getElementById('circuitModalWindow');
+  const circuitModalCohort = document.getElementById('circuitModalCohort');
+  const circuitModalIssues = document.getElementById('circuitModalIssues');
+  const circuitModalConstraints = document.getElementById('circuitModalConstraints');
+  const circuitModalTags = document.getElementById('circuitModalTags');
+  const applyFromCircuitBtn = document.getElementById('applyFromCircuitBtn');
 
-  let activeCircuitSelectValue = CIRCUITS.devcon.selectValue;
+  let selectedCircuitValue = CIRCUITS.devcon.selectValue;
 
-  circuitButtons.forEach((btn) => {
+  document.querySelectorAll('.inspect-circuit-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const key = btn.dataset.circuit;
-      const data = CIRCUITS[key];
+      const id = btn.dataset.circuitId;
+      const data = CIRCUITS[id];
       if (!data) return;
 
-      circuitButtons.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
+      selectedCircuitValue = data.selectValue;
+      circuitModalCoord.textContent = data.coord;
+      circuitModalTitle.textContent = data.name;
+      circuitModalDesc.textContent = data.desc;
+      circuitModalWindow.textContent = data.window;
+      circuitModalCohort.textContent = data.cohort;
+      circuitModalIssues.textContent = data.issues;
+      circuitModalConstraints.textContent = data.constraints;
 
-      circuitCoord.textContent = data.coord;
-      circuitName.textContent = data.name;
-      circuitStatus.textContent = data.status;
-      circuitDesc.textContent = data.desc;
-      circuitWindow.textContent = data.window;
-      circuitCohort.textContent = data.cohort;
-      circuitIssues.textContent = data.issues;
-      circuitConstraints.textContent = data.constraints;
-      circuitApplyBtn.textContent = data.ctaText;
-      activeCircuitSelectValue = data.selectValue;
-
-      circuitTags.innerHTML = '';
+      circuitModalTags.innerHTML = '';
       data.tags.forEach((tag) => {
         const span = document.createElement('span');
-        span.className = 'stack-pill mono-label';
         span.textContent = tag;
-        circuitTags.appendChild(span);
+        circuitModalTags.appendChild(span);
       });
+
+      openModalElement(circuitModal);
     });
   });
 
   /* ------------------------------------------------------------------------
      7. Problem Tracks Filter & Brief Modal
      ------------------------------------------------------------------------ */
-  const filterChips = document.querySelectorAll('.filter-chip');
-  const trackCards = document.querySelectorAll('.track-card');
+  const trackFilterBtns = document.querySelectorAll('[data-track-filter]');
+  const trackCards = document.querySelectorAll('[data-track-category]');
 
-  filterChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const category = chip.dataset.filter;
-      filterChips.forEach((c) => c.classList.remove('active'));
-      chip.classList.add('active');
+  trackFilterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const category = btn.dataset.trackFilter;
+      trackFilterBtns.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
 
       trackCards.forEach((card) => {
-        if (category === 'all' || card.dataset.category === category) {
+        if (category === 'all' || card.dataset.trackCategory === category) {
           card.removeAttribute('hidden');
         } else {
           card.setAttribute('hidden', '');
@@ -362,24 +351,9 @@
 
   let currentTrackTitle = '';
 
-  function openModalElement(modalEl) {
-    if (!modalEl) return;
-    modalEl.removeAttribute('hidden');
-    document.body.classList.add('modal-open');
-  }
-
-  function closeModalElement(modalEl) {
-    if (!modalEl) return;
-    modalEl.setAttribute('hidden', '');
-    if (!document.querySelector('.modal-backdrop:not([hidden])')) {
-      document.body.classList.remove('modal-open');
-    }
-  }
-
   document.querySelectorAll('.inspect-track-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const trackId = btn.dataset.trackId;
-      const brief = TRACK_BRIEFS[trackId];
+      const brief = TRACK_BRIEFS[btn.dataset.trackId];
       if (!brief) return;
 
       currentTrackTitle = brief.title;
@@ -392,7 +366,6 @@
       trackModalRoles.innerHTML = '';
       brief.roles.forEach((role) => {
         const span = document.createElement('span');
-        span.className = 'stack-pill mono-label';
         span.textContent = role;
         trackModalRoles.appendChild(span);
       });
@@ -402,7 +375,41 @@
   });
 
   /* ------------------------------------------------------------------------
-     8. Application Modal (Builder / Local Partner / Steward)
+     8. Week -1 Schedule Switcher
+     ------------------------------------------------------------------------ */
+  const dayTabs = document.querySelectorAll('.day-tab');
+  const sprintDayCode = document.getElementById('sprintDayCode');
+  const sprintMilestone = document.getElementById('sprintMilestone');
+  const sprintTitle = document.getElementById('sprintTitle');
+  const sprintSummary = document.getElementById('sprintSummary');
+  const sprintMorning = document.getElementById('sprintMorning');
+  const sprintAfternoon = document.getElementById('sprintAfternoon');
+  const sprintEvening = document.getElementById('sprintEvening');
+
+  dayTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const data = SPRINT_DAYS[tab.dataset.day];
+      if (!data) return;
+
+      dayTabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+
+      sprintDayCode.textContent = data.code;
+      sprintMilestone.textContent = data.milestone;
+      sprintTitle.textContent = data.title;
+      sprintSummary.textContent = data.summary;
+      sprintMorning.textContent = data.morning;
+      sprintAfternoon.textContent = data.afternoon;
+      sprintEvening.textContent = data.evening;
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     9. Multi-Role Application Modal
      ------------------------------------------------------------------------ */
   const applyModal = document.getElementById('applyModal');
   const applyModalTitle = document.getElementById('applyModalTitle');
@@ -418,14 +425,14 @@
   let activeRoleTab = 'builder';
 
   const TAB_TITLES = {
-    builder: 'Apply as Week -1 Builder Fellow',
+    builder: 'Apply as Week -1 Fellow',
     partner: 'Propose a Host-Country Issue',
     sponsor: 'Partner as Ecosystem Steward'
   };
 
   function setActiveRoleTab(role) {
     activeRoleTab = role;
-    applyModalTitle.textContent = TAB_TITLES[role] || 'Join Week -1';
+    applyModalTitle.textContent = TAB_TITLES[role] || 'Apply as Week -1 Fellow';
 
     modalTabs.forEach((t) => {
       const isMatch = t.dataset.modalTab === role;
@@ -446,21 +453,34 @@
     applicationForm.removeAttribute('hidden');
   }
 
+  function openBuilderWithCircuit(circuitValue) {
+    setActiveRoleTab('builder');
+    const circuitSelect = applicationForm.querySelector('[name="builderCircuit"]');
+    if (circuitSelect && circuitValue) {
+      circuitSelect.value = circuitValue;
+    }
+    openModalElement(applyModal);
+  }
+
   document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
     trigger.addEventListener('click', () => {
-      const role = trigger.dataset.openModal || 'builder';
-      setActiveRoleTab(role);
-
-      if (trigger.id === 'circuitApplyBtn') {
-        const circuitSelect = applicationForm.querySelector('[name="builderCircuit"]');
-        if (circuitSelect) {
-          circuitSelect.value = activeCircuitSelectValue;
-        }
-      }
-
+      setActiveRoleTab(trigger.dataset.openModal || 'builder');
       openModalElement(applyModal);
     });
   });
+
+  document.querySelectorAll('[data-apply-circuit]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      openBuilderWithCircuit(trigger.dataset.applyCircuit);
+    });
+  });
+
+  if (applyFromCircuitBtn) {
+    applyFromCircuitBtn.addEventListener('click', () => {
+      closeModalElement(circuitModal);
+      openBuilderWithCircuit(selectedCircuitValue);
+    });
+  }
 
   if (applyToTrackBtn) {
     applyToTrackBtn.addEventListener('click', () => {
@@ -475,19 +495,16 @@
   }
 
   modalTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      setActiveRoleTab(tab.dataset.modalTab);
-    });
+    tab.addEventListener('click', () => setActiveRoleTab(tab.dataset.modalTab));
   });
 
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const target = document.getElementById(btn.dataset.closeModal);
-      closeModalElement(target);
+      closeModalElement(document.getElementById(btn.dataset.closeModal));
     });
   });
 
-  [trackModal, applyModal].forEach((backdrop) => {
+  [circuitModal, trackModal, applyModal].forEach((backdrop) => {
     if (!backdrop) return;
     backdrop.addEventListener('click', (e) => {
       if (e.target === backdrop) {
@@ -498,12 +515,12 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
+      closeModalElement(circuitModal);
       closeModalElement(trackModal);
       closeModalElement(applyModal);
     }
   });
 
-  /* Form Validation & Dossier Receipt Generation */
   applicationForm.addEventListener('submit', (e) => {
     e.preventDefault();
     formError.setAttribute('hidden', '');
@@ -604,4 +621,30 @@
       copyReceiptBtn.textContent = original;
     }, 2000);
   });
+
+  /* ------------------------------------------------------------------------
+     10. Cohort Dispatch Form ("Get on the list")
+     ------------------------------------------------------------------------ */
+  const dispatchForm = document.getElementById('dispatchForm');
+  const dispatchEmail = document.getElementById('dispatchEmail');
+  const dispatchFeedback = document.getElementById('dispatchFeedback');
+
+  if (dispatchForm && dispatchEmail && dispatchFeedback) {
+    dispatchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = dispatchEmail.value.trim();
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+      dispatchFeedback.removeAttribute('hidden');
+      if (!valid) {
+        dispatchFeedback.style.color = '#fda48a';
+        dispatchFeedback.textContent = 'Please enter a valid email address.';
+        return;
+      }
+
+      dispatchFeedback.style.color = '#6ee7b7';
+      dispatchFeedback.textContent = `DISPATCH REGISTERED (LOCAL PREVIEW): ${email}`;
+      dispatchEmail.value = '';
+    });
+  }
 })();
