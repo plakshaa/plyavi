@@ -214,7 +214,51 @@
   };
 
   /* ------------------------------------------------------------------------
-     4. Shared Modal Helpers
+     4. Theme Switcher (Dark ETHGlobal Mode <-> Light Alabaster Mode)
+     ------------------------------------------------------------------------ */
+  const rootEl = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  const themeLabel = document.getElementById('themeLabel');
+  const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+
+  function syncThemeUI(theme) {
+    const isLight = theme === 'light';
+    if (themeLabel) {
+      themeLabel.textContent = isLight ? 'DARK' : 'LIGHT';
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute(
+        'aria-label',
+        isLight ? 'Switch to dark mode' : 'Switch to light mode'
+      );
+    }
+    if (mobileThemeToggle) {
+      mobileThemeToggle.textContent = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+    }
+  }
+
+  function applyTheme(theme) {
+    rootEl.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('plyavi-theme', theme);
+    } catch {
+      /* Ignore storage restrictions */
+    }
+    syncThemeUI(theme);
+  }
+
+  syncThemeUI(rootEl.getAttribute('data-theme') || 'dark');
+
+  [themeToggle, mobileThemeToggle].forEach((btn) => {
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const current = rootEl.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      applyTheme(current === 'light' ? 'dark' : 'light');
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     5. Shared Modal Helpers
      ------------------------------------------------------------------------ */
   function openModalElement(modalEl) {
     if (!modalEl) return;
@@ -636,13 +680,14 @@
       const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
       dispatchFeedback.removeAttribute('hidden');
+      dispatchFeedback.classList.remove('is-success', 'is-error');
       if (!valid) {
-        dispatchFeedback.style.color = '#fda48a';
+        dispatchFeedback.classList.add('is-error');
         dispatchFeedback.textContent = 'Please enter a valid email address.';
         return;
       }
 
-      dispatchFeedback.style.color = '#6ee7b7';
+      dispatchFeedback.classList.add('is-success');
       dispatchFeedback.textContent = `DISPATCH REGISTERED (LOCAL PREVIEW): ${email}`;
       dispatchEmail.value = '';
     });

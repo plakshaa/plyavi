@@ -247,6 +247,37 @@ textarea {
   gap: 0.65rem;
 }
 
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  height: 36px;
+  padding: 0 0.78rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: border-color var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  border-color: var(--emerald);
+}
+
+.theme-toggle .icon-moon {
+  display: none;
+}
+
+[data-theme='light'] .theme-toggle .icon-sun {
+  display: none;
+}
+
+[data-theme='light'] .theme-toggle .icon-moon {
+  display: block;
+}
+
 .menu-toggle {
   display: none;
   width: 40px;
@@ -1104,6 +1135,14 @@ textarea {
   color: var(--emerald);
 }
 
+.dispatch-feedback.is-success {
+  color: #6ee7b7;
+}
+
+.dispatch-feedback.is-error {
+  color: #fda48a;
+}
+
 /* 9. Footer
    ========================================================================== */
 .site-footer {
@@ -1442,4 +1481,269 @@ form .modal-footer,
   .container {
     width: calc(100% - 1.5rem);
   }
+}
+
+/* ==========================================================================
+   LIGHT MODE — Original Warm Alabaster Civic Brutalism Theme (40776da)
+   ========================================================================== */
+[data-theme='light'] {
+  --bg: #f6f4ef;
+  --bg-alt: #ece8df;
+  --surface: #ffffff;
+  --surface-hover: #faf8f4;
+  --surface-deep: #faf8f4;
+
+  --ink: #111315;
+  --ink-soft: #43474d;
+  --ink-muted: #676c74;
+
+  --accent: #d94e28;
+  --accent-hover: #be3f1d;
+  --accent-soft: rgba(217, 78, 40, 0.11);
+
+  --emerald: #1a6b54;
+  --emerald-soft: rgba(26, 107, 84, 0.11);
+
+  --blue: #1d4ed8;
+  --blue-soft: rgba(29, 78, 216, 0.1);
+
+  --amber: #b45309;
+  --amber-soft: rgba(180, 83, 9, 0.1);
+
+  --border: rgba(17, 19, 21, 0.13);
+  --border-strong: rgba(17, 19, 21, 0.28);
+
+  --shadow-card: 0 20px 50px rgba(17, 19, 21, 0.1);
+  --shadow-modal: 0 24px 60px rgba(17, 19, 21, 0.22);
+}
+
+[data-theme='light'] body {
+  line-height: 1.62;
+}
+
+[data-theme='light'] .announcement-bar {
+  background: #111315;
+  color: #f6f4ef;
+  border-bottom-color: rgba(246, 244, 239, 0.14);
+}
+
+[data-theme='light'] .announcement-text {
+  color: rgba(246, 244, 239, 0.78);
+}
+
+[data-theme='light'] .announcement-link {
+  color: #6cd0b0;
+}
+
+[data-theme='light'] .site-header {
+  background: rgba(246, 244, 239, 0.92);
+}
+
+[data-theme='light'] .brand-name,
+[data-theme='light'] .hero-title,
+[data-theme='light'] .section h2,
+[data-theme='light'] .featured-main h3,
+[data-theme='light'] .event-card h3,
+[data-theme='light'] .track-card h3,
+[data-theme='light'] .schedule-panel h3,
+[data-theme='light'] .playbook-card h3,
+[data-theme='light'] .dispatch-copy h2,
+[data-theme='light'] .modal-header h2,
+[data-theme='light'] .receipt-pane h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+[data-theme='light'] .btn-primary {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+[data-theme='light'] .btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+[data-theme='light'] .btn-secondary:hover,
+[data-theme='light'] .pill-btn:hover {
+  border-color: var(--ink);
+}
+
+[data-theme='light'] .btn-ghost:hover {
+  background: rgba(17, 19, 21, 0.05);
+}
+
+[data-theme='light'] .theme-toggle:hover {
+  border-color: var(--accent);
+}
+
+[data-theme='light'] .hero {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 21, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 21, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+[data-theme='light'] .hero-pill {
+  color: var(--emerald);
+  border-color: rgba(26, 107, 84, 0.24);
+}
+
+[data-theme='light'] .hero-title span {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+[data-theme='light'] .hero-card-foot {
+  background: #ffffff;
+}
+
+[data-theme='light'] .badge-outline {
+  background: rgba(17, 19, 21, 0.04);
+}
+
+[data-theme='light'] .badge-emerald {
+  color: #145945;
+  border-color: rgba(26, 107, 84, 0.28);
+}
+
+[data-theme='light'] .badge-accent {
+  color: #b83c1b;
+  border-color: rgba(217, 78, 40, 0.28);
+}
+
+[data-theme='light'] .badge-blue {
+  color: #1e40af;
+  border-color: rgba(29, 78, 216, 0.26);
+}
+
+[data-theme='light'] .badge-amber {
+  color: #92400e;
+  border-color: rgba(180, 83, 9, 0.26);
+}
+
+[data-theme='light'] .featured-event {
+  background: var(--surface);
+  border-color: var(--emerald);
+}
+
+[data-theme='light'] .stats-strip {
+  background: #111315;
+  color: #f6f4ef;
+}
+
+[data-theme='light'] .stats-strip .stat-box {
+  background: #191c20;
+  border-color: rgba(246, 244, 239, 0.14);
+}
+
+[data-theme='light'] .stats-strip .stat-num {
+  color: #6cd0b0;
+}
+
+[data-theme='light'] .stats-strip .stat-label {
+  color: rgba(246, 244, 239, 0.76);
+}
+
+[data-theme='light'] .track-stack span {
+  background: var(--bg-alt);
+  color: var(--ink-soft);
+}
+
+[data-theme='light'] .day-tab.active {
+  background: #111315;
+  color: #f6f4ef;
+  border-color: #111315;
+}
+
+[data-theme='light'] .day-tab.active .mono-tag {
+  color: #f4a48d;
+}
+
+[data-theme='light'] .dispatch-section {
+  background: var(--emerald);
+  color: #ffffff;
+}
+
+[data-theme='light'] .dispatch-box {
+  background: rgba(17, 19, 21, 0.18);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+[data-theme='light'] .dispatch-copy p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+[data-theme='light'] .dispatch-copy .badge-emerald {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+
+[data-theme='light'] .dispatch-inputs input {
+  background: #ffffff;
+  color: #111315;
+  border-color: rgba(17, 19, 21, 0.2);
+}
+
+[data-theme='light'] .dispatch-inputs .btn-primary {
+  background: #111315;
+  color: #f6f4ef;
+}
+
+[data-theme='light'] .dispatch-inputs .btn-primary:hover {
+  background: #23272b;
+}
+
+[data-theme='light'] .dispatch-feedback.is-success {
+  color: #ffffff;
+}
+
+[data-theme='light'] .dispatch-feedback.is-error {
+  color: #ffd8cc;
+}
+
+[data-theme='light'] .site-footer {
+  background: #111315;
+  color: #f6f4ef;
+}
+
+[data-theme='light'] .site-footer .footer-tagline,
+[data-theme='light'] .site-footer .footer-col a,
+[data-theme='light'] .site-footer .footer-btn,
+[data-theme='light'] .site-footer .footer-bottom {
+  color: rgba(246, 244, 239, 0.74);
+}
+
+[data-theme='light'] .site-footer .footer-col a:hover,
+[data-theme='light'] .site-footer .footer-btn:hover {
+  color: #ffffff;
+}
+
+[data-theme='light'] .site-footer .footer-heading,
+[data-theme='light'] .site-footer .brand-badge {
+  color: #6cd0b0;
+}
+
+[data-theme='light'] .modal-backdrop {
+  background: rgba(17, 19, 21, 0.68);
+}
+
+[data-theme='light'] .modal-panel {
+  background: var(--bg);
+}
+
+[data-theme='light'] .modal-tab.active {
+  background: #111315;
+  border-color: #111315;
+  color: #f6f4ef;
+}
+
+[data-theme='light'] .form-error {
+  color: #b83c1b;
+}
+
+[data-theme='light'] .receipt-preview {
+  background: #111315;
+  color: #e6efe9;
 }
