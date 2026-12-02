@@ -503,13 +503,89 @@ textarea {
   margin-bottom: 2rem;
 }
 
-.hero-trust {
+.hero-visual-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.7rem;
-  color: var(--ink-muted);
+  gap: 0.65rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--border);
+}
+
+.visual-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.visual-chip svg {
+  color: var(--emerald);
+  flex-shrink: 0;
+}
+
+/* Visual Storyboard (3-Step Illustrated Cards)
+   ========================================================================== */
+.storyboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.story-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.story-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-strong);
+}
+
+.story-media {
+  aspect-ratio: 16 / 10;
+  background: #f6f4ef;
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-body {
+  padding: 1.35rem 1.45rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.story-step {
+  color: var(--emerald);
+}
+
+.story-body h3 {
+  margin: 0;
+  font-size: 1.22rem;
+  letter-spacing: -0.015em;
+}
+
+.story-body p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
 }
 
 .hero-card {
@@ -689,6 +765,16 @@ textarea {
   color: var(--ink-muted);
 }
 
+.meta-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.meta-icon svg {
+  color: var(--emerald);
+}
+
 .featured-actions {
   display: flex;
   flex-direction: column;
@@ -782,13 +868,18 @@ textarea {
 }
 
 .stat-box {
-  padding: 1.15rem 1.25rem;
+  padding: 1.25rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.02);
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+}
+
+.stat-icon {
+  color: var(--emerald);
+  margin-bottom: 0.15rem;
 }
 
 .stat-num {
@@ -864,9 +955,61 @@ textarea {
   color: var(--ink-soft);
 }
 
+.track-icon-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.track-icon,
+.playbook-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  flex-shrink: 0;
+}
+
+.icon-emerald {
+  background: var(--emerald-soft);
+  border-color: rgba(34, 197, 139, 0.28);
+  color: var(--emerald);
+}
+
+.icon-accent {
+  background: var(--accent-soft);
+  border-color: rgba(242, 100, 61, 0.28);
+  color: var(--accent);
+}
+
+.icon-blue {
+  background: var(--blue-soft);
+  border-color: rgba(96, 165, 250, 0.28);
+  color: var(--blue);
+}
+
+.icon-amber {
+  background: var(--amber-soft);
+  border-color: rgba(245, 185, 66, 0.28);
+  color: var(--amber);
+}
+
 .track-foot {
   padding-top: 0.85rem;
   border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.track-plain-tag {
+  color: var(--ink-muted);
 }
 
 /* 5. Week -1 Schedule
@@ -1443,6 +1586,7 @@ form .modal-footer,
     grid-template-columns: 1fr;
   }
 
+  .storyboard-grid,
   .tracks-grid,
   .playbooks-grid,
   .stats-grid {
@@ -1465,6 +1609,7 @@ form .modal-footer,
   }
 
   .hero-card-foot,
+  .storyboard-grid,
   .events-grid,
   .stats-grid,
   .tracks-grid,
@@ -1542,6 +1687,7 @@ form .modal-footer,
 [data-theme='light'] .brand-name,
 [data-theme='light'] .hero-title,
 [data-theme='light'] .section h2,
+[data-theme='light'] .story-body h3,
 [data-theme='light'] .featured-main h3,
 [data-theme='light'] .event-card h3,
 [data-theme='light'] .track-card h3,
@@ -1637,7 +1783,8 @@ form .modal-footer,
   border-color: rgba(246, 244, 239, 0.14);
 }
 
-[data-theme='light'] .stats-strip .stat-num {
+[data-theme='light'] .stats-strip .stat-num,
+[data-theme='light'] .stats-strip .stat-icon {
   color: #6cd0b0;
 }
 

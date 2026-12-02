@@ -10,84 +10,84 @@
      ------------------------------------------------------------------------ */
   const SPRINT_DAYS = {
     '-07': {
-      code: 'DAY -07 // IMMERSION',
-      milestone: 'DELIVERABLE: PROBLEM CHARTER',
-      title: 'Arrival, Neighborhood Immersion & Host Partner Roundtable',
+      code: 'DAY -07 // LISTEN',
+      milestone: 'GOAL: SHARED PLAN',
+      title: 'Arrive Early & Walk the Neighborhood',
       summary:
-        'Fellows move into the residency house seven days before the main conference. Local NGOs, municipal researchers, and grassroots organizers lead field walks and walk through the real human, legal, and connectivity constraints behind each issue.',
-      morning: 'City briefing, neighborhood site visits, and stakeholder interviews.',
-      afternoon: 'Squad formation pairing local domain leads with protocol & UI builders.',
-      evening: 'Communal dinner + open problem charter sign-off with host partners.'
+        'Seven days before the conference opens, local nonprofits and residents host city walks so builders understand real daily constraints before writing a single line of code.',
+      morning: 'Neighborhood visits and conversations with local partners.',
+      afternoon: 'Form small squads mixing local experts and engineers.',
+      evening: 'Group dinner and agree on a realistic 7-day build goal.'
     },
     '-06': {
-      code: 'DAY -06 // ARCHITECTURE',
-      milestone: 'DELIVERABLE: MINIMAL CHAIN SPEC',
-      title: 'Constraint Mapping & Pragmatic System Design',
+      code: 'DAY -06 // DESIGN',
+      milestone: 'GOAL: SIMPLE USER FLOW',
+      title: 'Keep It Simple for Everyday Phones',
       summary:
-        'Teams map what actually belongs on-chain versus off-chain. We audit low-end Android performance, local bandwidth limits, KYC/regulatory exposure, and language needs before writing smart contracts.',
-      morning: 'Data-flow & threat-model workshops with host-country legal & security peers.',
-      afternoon: 'Wireframing mobile-first UX and drafting minimal contract interfaces.',
-      evening: 'Design critique: stripping out unnecessary crypto friction.'
+        'Teams design around real constraints—older phones, patchy internet, and local languages—hiding complicated crypto steps behind familiar buttons and QR codes.',
+      morning: 'Sketch phone screens with local partners and check legal/safety rules.',
+      afternoon: 'Decide which parts actually need public digital proof.',
+      evening: 'Team review: remove any confusing tech jargon.'
     },
     '-05': {
-      code: 'DAY -05 // CORE BUILD',
-      milestone: 'DELIVERABLE: TESTNET + API',
-      title: 'Protocol Rails, Account Abstraction & Core Backend',
+      code: 'DAY -05 // BUILD',
+      milestone: 'GOAL: WORKING PROTOTYPE',
+      title: 'Build the Core App & Public Ledger',
       summary:
-        'Head-down engineering day. Squads deploy core contracts to L2 testnets, configure gas sponsorship or social recovery so citizens never need seed phrases, and wire up local data feeds.',
-      morning: 'Smart contract implementation, unit tests, and oracle/attestation adapters.',
-      afternoon: 'Frontend integration, local currency/unit formatting, and offline caching.',
-      evening: 'Lightning check-in across all squads to unblock dependencies.'
+        'Focused coding day. Builders connect simple web screens with automatic digital payouts, private voting tools, or tamper-proof public logs.',
+      morning: 'Build core backend rules and automatic safety checks.',
+      afternoon: 'Connect mobile screens, local currencies, and offline support.',
+      evening: 'Quick team sync to solve blockers together.'
     },
     '-04': {
       code: 'DAY -04 // FIELD TEST',
-      milestone: 'DELIVERABLE: USER FEEDBACK LOG',
-      title: 'Mid-Week Field Testing With Local Community Users',
+      milestone: 'GOAL: REAL FEEDBACK',
+      title: 'Test Outside With Local People',
       summary:
-        'Halfway through Week -1, prototypes leave the residency studio. Teams put live builds directly into the hands of partner NGOs, street merchants, or community organizers on their actual phones.',
-      morning: 'Live usability sessions in the neighborhood with local translators.',
-      afternoon: 'Triage of real-world failure modes: latency, confusing copy, onboarding drops.',
-      evening: 'Pivot & scope reset based on real user friction.'
+        'Halfway through the week, teams leave the workspace and test prototypes directly with local vendors, organizers, and neighbors on their own phones.',
+      morning: 'Hands-on testing sessions with local translators.',
+      afternoon: 'Fix confusing wording, slow screens, and real-world bugs.',
+      evening: 'Adjust the plan based on what users actually struggled with.'
     },
     '-03': {
-      code: 'DAY -03 // HARDENING',
-      milestone: 'DELIVERABLE: LOCALIZED BETA',
-      title: 'Localization, Resilience & Low-Friction Onboarding',
+      code: 'DAY -03 // POLISH',
+      milestone: 'GOAL: LOCAL LANGUAGE READY',
+      title: 'Translate & Make It Reliable',
       summary:
-        'Teams translate interfaces into host languages, add SMS/QR fallbacks where data is patchy, run security sanity checks on escrow or voting flows, and lock feature scope.',
-      morning: 'Full localization pass and accessibility verification on low-RAM devices.',
-      afternoon: 'Contract invariant checks, role-permission review, and deployment scripts.',
-      evening: 'Dry run of end-to-end flows with host partner operators.'
+        'Teams finish translating screens into local languages, add backup options for slow connections, and double-check that funds and votes stay safe.',
+      morning: 'Translate all menus and test on budget Android phones.',
+      afternoon: 'Security checks and dry runs with local partner teams.',
+      evening: 'Freeze new features so the app stays rock-solid.'
     },
     '-02': {
       code: 'DAY -02 // HANDOFF',
-      milestone: 'DELIVERABLE: OSS REPO & GRANTS BRIEF',
-      title: 'Open-Source Packaging & Local Maintainer Training',
+      milestone: 'GOAL: OPEN-SOURCE GUIDES',
+      title: 'Hand Over Code & Train Local Teams',
       summary:
-        'Code only matters if local teams can run and fork it after Week -1. Squads finalize MIT/Apache repositories, operator playbooks, and public-goods funding proposals.',
-      morning: 'Reproducible Docker/deployment docs + admin key handoff checklists.',
-      afternoon: 'Hands-on training session with local technical stewards.',
-      evening: 'Drafting Gitcoin / Octant / RetroPGF impact briefs.'
+        'A tool only lasts if locals can run it themselves. Teams publish clear open-source code, write plain-English guides, and train local maintainers.',
+      morning: 'Publish free open-source repository and setup checklist.',
+      afternoon: 'Walk local partners through running and updating the tool.',
+      evening: 'Prepare short grant applications for long-term support.'
     },
     '-01': {
-      code: 'DAY -01 // HOST DEMO',
-      milestone: 'DELIVERABLE: CIVIC SIGN-OFF',
-      title: 'Host-City Community Demo (Locals First)',
+      code: 'DAY -01 // CITY DEMO',
+      milestone: 'GOAL: COMMUNITY SIGN-OFF',
+      title: 'Show It to the Host City First',
       summary:
-        'Before any global conference attendee sees the work, we host an intimate demo night for the host city: local journalists, partner organizations, municipal labs, and neighborhood testers.',
-      morning: 'Final polish, bug fixes, and printed bilingual field guides.',
-      afternoon: 'Demo rehearsal focusing on civic outcomes rather than crypto buzzwords.',
-      evening: 'Host-City Showcase & celebration dinner with local partners.'
+        'Before conference visitors arrive, we host a relaxed demo evening for local residents, nonprofits, and city journalists who helped shape the work.',
+      morning: 'Final polish and printable bilingual quick-start sheets.',
+      afternoon: 'Practice explaining the app clearly with zero buzzwords.',
+      evening: 'Host-city community demo and celebration dinner.'
     },
     '00': {
-      code: 'DAY 00 // CONFERENCE KICKOFF',
-      milestone: 'DELIVERABLE: LIVE PUBLIC LAUNCH',
-      title: 'Devcon / ETHGlobal Public Goods Showcase',
+      code: 'DAY 00 // LAUNCH',
+      milestone: 'GOAL: GLOBAL SHOWCASE',
+      title: 'Conference Week Public Showcase',
       summary:
-        'As Devcon, ETHGlobal, or the regional ETHConf opens its doors, Plyavi opens its field showcase—connecting shipped local prototypes with ecosystem mentors, auditors, and public-goods funders.',
-      morning: 'Conference doors open; fellows join panels & hackathons with working civic rails.',
-      afternoon: 'Plyavi Open House & grant-matching roundtable with ecosystem stewards.',
-      evening: 'Ongoing post-conference pilot monitoring with host-country leads.'
+        'When Devcon or ETHGlobal begins, Plyavi opens a live showcase connecting the shipped local tools with global mentors, security reviewers, and public-goods grants.',
+      morning: 'Main conference opens; squads share live local results.',
+      afternoon: 'Match local projects with grant programs and long-term backers.',
+      evening: 'Stay connected with host-country partners as pilots grow.'
     }
   };
 

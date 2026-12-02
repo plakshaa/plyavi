@@ -16,12 +16,12 @@
   </script>
   <meta
     name="description"
-    content="Plyavi Residency convenes Web3 builders and local civic partners seven days before Devcon, ETHGlobal, and major ETH conferences to build open-source solutions for host-country challenges."
+    content="Plyavi Residency brings builders into host cities seven days before Devcon, ETHGlobal, and major ETH events to co-build simple, open-source tools for local challenges."
   />
   <meta property="og:title" content="Plyavi Residency — Arrive 7 Days Early. Build for the Host City." />
   <meta
     property="og:description"
-    content="Pre-conference Web3 residencies timed one week before Devcon, ETHGlobal, EthCC, and regional ETH summits to solve local civic challenges."
+    content="A 7-day pre-conference residency solving real host-country challenges before Devcon, ETHGlobal, and flagship ETH summits."
   />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
@@ -41,14 +41,14 @@
         <span class="status-dot" aria-hidden="true"></span>
         <span class="mono-tag">WEEK -1 COHORTS</span>
         <span class="announcement-text">
-          Arriving 7 days before Devcon, ETHGlobal &amp; major ETHConfs to ship local civic infrastructure.
+          Arriving 7 days before Devcon &amp; ETHGlobal to build useful local tools.
         </span>
       </div>
-      <a href="#residencies" class="announcement-link">Explore residencies →</a>
+      <a href="#residencies" class="announcement-link">See upcoming cities →</a>
     </div>
   </div>
 
-  <!-- Persistent Header (ETHGlobal Navigation Pattern) -->
+  <!-- Persistent Header -->
   <header class="site-header" id="top">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Plyavi Residency Home">
@@ -60,11 +60,11 @@
       </a>
 
       <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#how-it-works">How It Works</a>
         <a href="#residencies">Residencies</a>
-        <a href="#tracks">Problem Tracks</a>
-        <a href="#sprint">Week -1 Schedule</a>
-        <a href="#playbooks">Playbooks</a>
-        <a href="#faq">About &amp; FAQ</a>
+        <a href="#tracks">Examples</a>
+        <a href="#sprint">7-Day Plan</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
       <div class="header-actions">
@@ -85,7 +85,7 @@
           <span class="theme-label mono-tag" id="themeLabel">LIGHT</span>
         </button>
         <button type="button" class="btn btn-ghost btn-sm" data-open-modal="partner">
-          Propose Local Issue
+          Share Local Issue
         </button>
         <button type="button" class="btn btn-primary btn-sm" data-open-modal="builder">
           Apply / Portal
@@ -107,11 +107,11 @@
     <!-- Mobile Drawer -->
     <div class="mobile-drawer" id="mobileDrawer" hidden>
       <div class="container mobile-drawer-inner">
+        <a href="#how-it-works" class="mobile-link">How It Works</a>
         <a href="#residencies" class="mobile-link">Residencies</a>
-        <a href="#tracks" class="mobile-link">Problem Tracks</a>
-        <a href="#sprint" class="mobile-link">Week -1 Schedule</a>
-        <a href="#playbooks" class="mobile-link">Playbooks</a>
-        <a href="#faq" class="mobile-link">About &amp; FAQ</a>
+        <a href="#tracks" class="mobile-link">Examples</a>
+        <a href="#sprint" class="mobile-link">7-Day Plan</a>
+        <a href="#faq" class="mobile-link">FAQ</a>
         <div class="mobile-drawer-cta">
           <button type="button" class="btn btn-secondary" id="mobileThemeToggle">
             Switch to Light Mode
@@ -120,7 +120,7 @@
             Apply as Fellow
           </button>
           <button type="button" class="btn btn-secondary" data-open-modal="partner">
-            Propose Local Issue
+            Share Local Issue
           </button>
         </div>
       </div>
@@ -133,34 +133,48 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hero-pill">
-            <span class="mono-tag">T-07 DAYS → CONFERENCE KICKOFF</span>
+            <span class="mono-tag">7 DAYS BEFORE DEVCON &amp; ETHGLOBAL</span>
           </div>
           <h1 class="hero-title">
-            Bringing Web3 builders early to <span>solve host-country challenges.</span>
+            Arrive a week early. <span>Build for the city</span> that hosts us.
           </h1>
           <p class="hero-subtitle">
-            Global ETH conferences gather thousands of engineers for one week—and fly out on Sunday.
-            <strong>Plyavi Residency</strong> runs <strong>seven days before</strong> Devcon,
-            ETHGlobal, and major ETH summits so fellows and local civic partners ship open-source
-            tools for the city hosting us.
+            Instead of flying in just for talks, <strong>Plyavi Residency</strong> lands one week
+            early so builders and local neighbors can create free, easy-to-use apps for real
+            everyday needs in that country.
           </p>
           <div class="hero-cta-group">
             <a href="#residencies" class="btn btn-primary btn-lg">
-              Join an upcoming residency
+              See Upcoming Residencies
               <span aria-hidden="true">↓</span>
             </a>
             <button type="button" class="btn btn-secondary btn-lg" data-open-modal="partner">
-              Submit a local issue
+              Propose a City Issue
             </button>
           </div>
-          <div class="hero-trust mono-tag">
-            <span>DEVCON</span>
-            <span>·</span>
-            <span>ETHGLOBAL</span>
-            <span>·</span>
-            <span>ETHCC</span>
-            <span>·</span>
-            <span>REGIONAL ETHCONFS</span>
+          <div class="hero-visual-chips">
+            <div class="visual-chip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <path d="M16 2v4M8 2v4M3 10h18"></path>
+              </svg>
+              <span>7-Day Pre-Event Sprint</span>
+            </div>
+            <div class="visual-chip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>Co-Built With Locals</span>
+            </div>
+            <div class="visual-chip">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"></polyline>
+                <polyline points="8 6 2 12 8 18"></polyline>
+              </svg>
+              <span>100% Open Source</span>
+            </div>
           </div>
         </div>
 
@@ -168,27 +182,27 @@
           <div class="hero-card">
             <div class="hero-card-bar mono-tag">
               <span>PLYAVI STUDIO // HOST CITY</span>
-              <span class="live-pill">WEEK -1 MODEL</span>
+              <span class="live-pill">WEEK -1</span>
             </div>
             <div class="hero-media">
               <img
                 src="assets/hero-courtyard.jpg"
-                alt="Builders, architects, and local researchers collaborating around city maps and blueprints in a sunlit courtyard residency studio"
+                alt="Builders and local researchers collaborating around city maps in a sunlit courtyard"
                 class="hero-img"
               />
             </div>
             <div class="hero-card-foot">
               <div class="foot-stat">
-                <span class="mono-tag">FORMAT</span>
-                <strong>7-Day In-Country Build</strong>
+                <span class="mono-tag">TIMING</span>
+                <strong>7 Days Before Event</strong>
               </div>
               <div class="foot-stat">
-                <span class="mono-tag">COHORT</span>
+                <span class="mono-tag">TEAM</span>
                 <strong>Visiting + Local Builders</strong>
               </div>
               <div class="foot-stat">
-                <span class="mono-tag">OUTPUT</span>
-                <strong>MIT Open-Source Rails</strong>
+                <span class="mono-tag">GOAL</span>
+                <strong>Working Local Tools</strong>
               </div>
             </div>
           </div>
@@ -196,20 +210,88 @@
       </div>
     </section>
 
-    <!-- 2. Featured + Upcoming Residencies (Core ETHGlobal Event Feed Pattern) -->
+    <!-- 2. Visual Storyboard: How It Works (Beginner-Friendly & Uncluttered) -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="section-kicker mono-tag">HOW IT WORKS · NO JARGON</span>
+            <h2>Three simple steps from arrival to launch.</h2>
+            <p class="section-desc">
+              New to Web3? Think of Plyavi as a 7-day community workshop where digital tools are
+              kept simple, transparent, and useful for everyday people.
+            </p>
+          </div>
+        </div>
+
+        <div class="storyboard-grid">
+          <article class="story-card">
+            <div class="story-media">
+              <img
+                src="assets/illus-week-minus-one.svg"
+                alt="Illustration showing builders arriving seven days early before the main conference"
+              />
+            </div>
+            <div class="story-body">
+              <span class="story-step mono-tag">STEP 01 · DAY -07</span>
+              <h3>Land a week early</h3>
+              <p>
+                Before conference crowds arrive, we meet local nonprofits and residents to learn
+                what problems matter most.
+              </p>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <div class="story-media">
+              <img
+                src="assets/illus-field-test.svg"
+                alt="Illustration of builders testing an easy mobile payment app with a local street market vendor"
+              />
+            </div>
+            <div class="story-body">
+              <span class="story-step mono-tag">STEP 02 · DAY -04</span>
+              <h3>Test in the neighborhood</h3>
+              <p>
+                No confusing crypto setups. We test simple mobile apps with real shopkeepers and
+                community groups on their phones.
+              </p>
+            </div>
+          </article>
+
+          <article class="story-card">
+            <div class="story-media">
+              <img
+                src="assets/illus-civic-sensors.svg"
+                alt="Illustration of neighborhood rainfall gauges and public voting linked cleanly for residents"
+              />
+            </div>
+            <div class="story-body">
+              <span class="story-step mono-tag">STEP 03 · DAY 00</span>
+              <h3>Hand off &amp; showcase</h3>
+              <p>
+                Local partners get full ownership of the free open-source tool, and we showcase it
+                during the main ETH conference.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Upcoming Residencies (ETHGlobal Event Cards) -->
     <section class="section" id="residencies">
       <div class="container">
         <div class="section-top">
           <div>
-            <span class="section-kicker mono-tag">EVENTS &amp; COHORTS</span>
+            <span class="section-kicker mono-tag">UPCOMING COHORTS</span>
             <h2>Featured &amp; Upcoming Residencies</h2>
             <p class="section-desc">
-              Every residency anchors to a flagship Ethereum gathering—opening seven days prior to
-              tackle local civic, financial, and climate bottlenecks.
+              Pick a conference circuit below—or submit a challenge in your own city.
             </p>
           </div>
           <div class="filter-pills" role="group" aria-label="Filter residencies by circuit">
-            <button type="button" class="pill-btn active" data-circuit-filter="all">All Circuits</button>
+            <button type="button" class="pill-btn active" data-circuit-filter="all">All</button>
             <button type="button" class="pill-btn" data-circuit-filter="devcon">Devcon</button>
             <button type="button" class="pill-btn" data-circuit-filter="ethglobal">ETHGlobal</button>
             <button type="button" class="pill-btn" data-circuit-filter="ethcc">EthCC</button>
@@ -217,24 +299,28 @@
           </div>
         </div>
 
-        <!-- Featured Marquee Residency Card -->
+        <!-- Featured Marquee Card -->
         <article class="featured-event" data-circuit-group="devcon">
           <div class="featured-main">
             <div class="event-badges">
-              <span class="badge badge-accent mono-tag">FEATURED CIRCUIT</span>
-              <span class="badge badge-outline mono-tag">IN-PERSON · T-07 TO T-01</span>
-              <span class="badge badge-emerald mono-tag">APPLICATIONS OPEN</span>
+              <span class="badge badge-accent mono-tag">FEATURED</span>
+              <span class="badge badge-outline mono-tag">IN-PERSON · 7 DAYS</span>
+              <span class="badge badge-emerald mono-tag">OPEN FOR APPLICATIONS</span>
             </div>
             <h3>Plyavi × Devcon Host-Nation Week -1</h3>
             <p>
-              Our flagship 25-fellow residency landing one week ahead of the Ethereum Foundation's
-              Devcon. Visiting protocol engineers pair 1:1 with host-country NGOs, civic labs, and
-              local builders to deploy working solutions before Devcon Day 1.
+              25 builders and local community leaders working together for 7 days ahead of Devcon
+              to ship practical open-source tools for the host country.
             </p>
             <div class="event-meta-row mono-tag">
-              <span>WINDOW: 7 DAYS BEFORE DEVCON</span>
-              <span>COHORT: 15 GLOBAL + 10 LOCAL FELLOWS</span>
-              <span>FOCUS: RAILS, RELIEF, CIVIC TRUST</span>
+              <span class="meta-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                7 DAYS BEFORE DEVCON
+              </span>
+              <span class="meta-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                15 VISITING + 10 LOCAL
+              </span>
             </div>
           </div>
           <div class="featured-actions">
@@ -242,78 +328,63 @@
               Apply for Cohort →
             </button>
             <button type="button" class="btn btn-secondary inspect-circuit-btn" data-circuit-id="devcon">
-              View Circuit Brief
+              View Brief
             </button>
           </div>
         </article>
 
-        <!-- Upcoming Residencies Grid -->
+        <!-- Clean 2-Column Residency Cards -->
         <div class="events-grid" id="eventsGrid">
           <article class="event-card" data-circuit-group="ethglobal">
             <div class="event-card-head">
-              <span class="badge badge-outline mono-tag">ETHGLOBAL PRE-SPRINT</span>
-              <span class="badge badge-emerald mono-tag">GLOBAL ROTATION</span>
+              <span class="badge badge-outline mono-tag">ETHGLOBAL</span>
+              <span class="badge badge-emerald mono-tag">GLOBAL HUBS</span>
             </div>
             <h3>ETHGlobal Flagship Week -1</h3>
             <p class="event-location">Bangkok · Brussels · Taipei · Buenos Aires · SF</p>
             <p class="event-summary">
-              Seven-day pre-hackathon residency scoping host-city public-goods SDKs and live
-              community pilots ahead of Friday kickoff.
+              A focused week before ETHGlobal hackathons building open civic tools with local labs.
             </p>
-            <div class="event-specs mono-tag">
-              <span>T-07 BEFORE HACKATHON</span>
-              <span>16 BUILDERS + LOCAL LABS</span>
-            </div>
             <div class="event-card-actions">
               <button type="button" class="btn btn-primary btn-sm" data-apply-circuit="ETHGlobal Flagship Week -1">
                 Apply
               </button>
               <button type="button" class="btn btn-ghost btn-sm inspect-circuit-btn" data-circuit-id="ethglobal">
-                Circuit Details →
+                Details →
               </button>
             </div>
           </article>
 
           <article class="event-card" data-circuit-group="ethcc">
             <div class="event-card-head">
-              <span class="badge badge-outline mono-tag">EUROPEAN CIVIC</span>
-              <span class="badge badge-amber mono-tag">PARTNER CALL OPEN</span>
+              <span class="badge badge-outline mono-tag">ETHCC</span>
+              <span class="badge badge-amber mono-tag">PARTNERS OPEN</span>
             </div>
-            <h3>EthCC &amp; EU Municipal Commons</h3>
-            <p class="event-location">Cannes · Brussels · Berlin Corridors</p>
+            <h3>EthCC &amp; European Cities</h3>
+            <p class="event-location">Cannes · Brussels · Berlin</p>
             <p class="event-summary">
-              Focused on GDPR-compatible zero-knowledge citizen assemblies, participatory city
-              budgeting, and cooperative energy infrastructure.
+              Privacy-safe citizen voting, transparent city budgets, and neighborhood energy sharing.
             </p>
-            <div class="event-specs mono-tag">
-              <span>T-07 BEFORE ETHCC</span>
-              <span>18 FELLOWS + CIVIC RESEARCHERS</span>
-            </div>
             <div class="event-card-actions">
               <button type="button" class="btn btn-primary btn-sm" data-apply-circuit="EthCC / European Civic">
                 Apply
               </button>
               <button type="button" class="btn btn-ghost btn-sm inspect-circuit-btn" data-circuit-id="ethcc">
-                Circuit Details →
+                Details →
               </button>
             </div>
           </article>
 
           <article class="event-card" data-circuit-group="regional">
             <div class="event-card-head">
-              <span class="badge badge-outline mono-tag">REGIONAL ETHCONFS</span>
-              <span class="badge badge-emerald mono-tag">60%+ LOCAL SEATS</span>
+              <span class="badge badge-outline mono-tag">REGIONAL SUMMITS</span>
+              <span class="badge badge-emerald mono-tag">60%+ LOCAL</span>
             </div>
-            <h3>ETHKenya · ETHIndia · ETHLatam Week -1</h3>
+            <h3>ETHKenya · ETHIndia · ETHLatam</h3>
             <p class="event-location">Nairobi · Bengaluru · Buenos Aires · Bogotá</p>
             <p class="event-summary">
-              Mobile-first and low-bandwidth civic engineering sprints tackling digital credit
-              circles, smallholder provenance, and instant disaster aid.
+              Everyday mobile apps for community savings circles, instant flood aid, and fair pay.
             </p>
-            <div class="event-specs mono-tag">
-              <span>T-07 BEFORE REGIONAL SUMMIT</span>
-              <span>20+ REGIONAL BUILDERS</span>
-            </div>
             <div class="event-card-actions">
               <button
                 type="button"
@@ -323,7 +394,7 @@
                 Apply
               </button>
               <button type="button" class="btn btn-ghost btn-sm inspect-circuit-btn" data-circuit-id="regional">
-                Circuit Details →
+                Details →
               </button>
             </div>
           </article>
@@ -331,21 +402,16 @@
           <article class="event-card event-card-callout" data-circuit-group="devcon ethglobal ethcc regional">
             <div class="event-card-head">
               <span class="badge badge-accent mono-tag">HOST ORGANIZATIONS</span>
-              <span class="badge badge-outline mono-tag">OPEN INTAKE</span>
+              <span class="badge badge-outline mono-tag">NO TECH SKILLS NEEDED</span>
             </div>
-            <h3>Hosting an ETH event in your country?</h3>
-            <p class="event-location">Municipalities · NGOs · University Collectives</p>
+            <h3>Have a challenge in your city?</h3>
+            <p class="event-location">NGOs · Community Groups · City Labs</p>
             <p class="event-summary">
-              Propose an urgent local challenge 6–8 weeks ahead. Plyavi recruits a vetted builder
-              squad to co-build and hand off an open-source MVP with your team.
+              Tell us what blocks your community. We pair your team with engineers to build a free prototype.
             </p>
-            <div class="event-specs mono-tag">
-              <span>ZERO ENGINEERING COST</span>
-              <span>100% LOCAL OWNERSHIP</span>
-            </div>
             <div class="event-card-actions">
               <button type="button" class="btn btn-secondary btn-sm" data-open-modal="partner">
-                Propose Local Issue →
+                Share Local Issue →
               </button>
             </div>
           </article>
@@ -353,178 +419,170 @@
       </div>
     </section>
 
-    <!-- 3. Ecosystem Model / Stats Strip (ETHGlobal Impact Metrics Pattern) -->
+    <!-- 4. Visual Metrics Strip -->
     <section class="stats-strip">
       <div class="container stats-grid">
         <div class="stat-box">
+          <svg class="stat-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span class="stat-num">7 Days</span>
-          <span class="stat-label">Dedicated Week -1 build sprint before conference noise begins</span>
+          <span class="stat-label">Quiet, focused build sprint before conference week starts</span>
         </div>
         <div class="stat-box">
+          <svg class="stat-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span class="stat-num">50%+</span>
-          <span class="stat-label">Cohort seats reserved for host-country builders &amp; civic leads</span>
+          <span class="stat-label">Seats reserved for local builders &amp; city partners</span>
         </div>
         <div class="stat-box">
+          <svg class="stat-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
           <span class="stat-num">Day -04</span>
-          <span class="stat-label">Mandatory mid-week neighborhood field test with real local users</span>
+          <span class="stat-label">Real-world neighborhood testing on everyday phones</span>
         </div>
         <div class="stat-box">
-          <span class="stat-num">100% OSS</span>
-          <span class="stat-label">MIT / Apache-2.0 tools handed off to local maintainers at Day 00</span>
+          <svg class="stat-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="stat-num">100% Free</span>
+          <span class="stat-label">Open-source code owned and maintained by locals</span>
         </div>
       </div>
     </section>
 
-    <!-- 4. Civic Blueprints / Showcase Grid (ETHGlobal "Find a Project / Showcase" Pattern) -->
+    <!-- 5. Beginner-Friendly Problem Tracks -->
     <section class="section section-alt" id="tracks">
       <div class="container">
         <div class="section-top">
           <div>
-            <span class="section-kicker mono-tag">SHOWCASE &amp; PROBLEM BLUEPRINTS</span>
-            <h2>Host-Country Problem Tracks</h2>
+            <span class="section-kicker mono-tag">WHAT WE BUILD · PLAIN ENGLISH</span>
+            <h2>Real Issues Solved in 7 Days</h2>
             <p class="section-desc">
-              Concrete civic primitives scoped with local advisors to ship from Day -07 to a
-              field-tested prototype by Day 00.
+              We only use Web3 technology where public proof, privacy, or instant payments help
+              people directly—no buzzwords required.
             </p>
           </div>
           <div class="filter-pills" role="group" aria-label="Filter problem tracks by category">
             <button type="button" class="pill-btn active" data-track-filter="all">All (6)</button>
-            <button type="button" class="pill-btn" data-track-filter="finance">Financial Inclusion</button>
-            <button type="button" class="pill-btn" data-track-filter="governance">Civic Governance</button>
-            <button type="button" class="pill-btn" data-track-filter="climate">Climate &amp; Relief</button>
-            <button type="button" class="pill-btn" data-track-filter="infra">Infrastructure</button>
+            <button type="button" class="pill-btn" data-track-filter="finance">Money &amp; Pay</button>
+            <button type="button" class="pill-btn" data-track-filter="governance">City Voting</button>
+            <button type="button" class="pill-btn" data-track-filter="climate">Climate &amp; Aid</button>
+            <button type="button" class="pill-btn" data-track-filter="infra">Public Works</button>
           </div>
         </div>
 
         <div class="tracks-grid" id="tracksGrid">
           <article class="track-card" data-track-category="climate">
-            <div class="track-meta">
-              <span class="badge badge-emerald mono-tag">CLIMATE &amp; RELIEF</span>
-              <span class="mono-tag muted-text">SE ASIA &amp; COASTAL</span>
+            <div class="track-icon-row">
+              <div class="track-icon icon-emerald" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+              </div>
+              <span class="badge badge-emerald mono-tag">CLIMATE &amp; AID</span>
             </div>
-            <h3>Parametric Flood &amp; Disaster Mutual Aid</h3>
+            <h3>Instant Flood Relief Payouts</h3>
             <p>
-              Instant, tamper-resistant micro-disbursements to affected households triggered by
-              verified local weather gauges—removing weeks of relief delay.
+              When local river sensors detect flooding, emergency aid unlocks automatically for
+              families—skipping weeks of paperwork.
             </p>
-            <div class="track-stack mono-tag">
-              <span>L2 Escrow</span>
-              <span>Gauge Oracle</span>
-              <span>Claim Vouchers</span>
-            </div>
             <div class="track-foot">
+              <span class="track-plain-tag mono-tag">NO PAPERWORK DELAY</span>
               <button type="button" class="link-btn inspect-track-btn" data-track-id="flood-aid">
-                Inspect 7-day brief →
+                See how →
               </button>
             </div>
           </article>
 
           <article class="track-card" data-track-category="finance">
-            <div class="track-meta">
-              <span class="badge badge-accent mono-tag">FINANCIAL INCLUSION</span>
-              <span class="mono-tag muted-text">LATAM &amp; EMERGING</span>
+            <div class="track-icon-row">
+              <div class="track-icon icon-accent" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              </div>
+              <span class="badge badge-accent mono-tag">MONEY &amp; PAY</span>
             </div>
-            <h3>Zero-Fee Local QR-to-Stablecoin Settlement</h3>
+            <h3>Zero-Fee Street Vendor QR Pay</h3>
             <p>
-              Enable street vendors and neighborhood co-ops to accept instant digital payments
-              without card fees or seed phrases, bridged to local off-ramps.
+              Neighborhood shops scan a simple QR code to receive instant digital dollars with zero
+              card fees and no crypto jargon.
             </p>
-            <div class="track-stack mono-tag">
-              <span>Passkey AA</span>
-              <span>Gasless POS</span>
-              <span>Local Ramps</span>
-            </div>
             <div class="track-foot">
+              <span class="track-plain-tag mono-tag">ZERO CARD FEES</span>
               <button type="button" class="link-btn inspect-track-btn" data-track-id="merchant-rails">
-                Inspect 7-day brief →
+                See how →
               </button>
             </div>
           </article>
 
           <article class="track-card" data-track-category="governance">
-            <div class="track-meta">
-              <span class="badge badge-blue mono-tag">CIVIC GOVERNANCE</span>
-              <span class="mono-tag muted-text">MUNICIPALITIES &amp; EU</span>
+            <div class="track-icon-row">
+              <div class="track-icon icon-blue" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              </div>
+              <span class="badge badge-blue mono-tag">CITY VOTING</span>
             </div>
-            <h3>Private Participatory City Budgeting</h3>
+            <h3>Private Neighborhood Budgeting</h3>
             <p>
-              Coercion-resistant quadratic voting for neighborhood public-works budgets using ZK
-              residency proofs so citizens vote freely without retaliation.
+              Residents prove they live in a district and vote on local projects—without anyone
+              seeing how they voted.
             </p>
-            <div class="track-stack mono-tag">
-              <span>ZK-ID</span>
-              <span>MACI Voting</span>
-              <span>Public Tally</span>
-            </div>
             <div class="track-foot">
+              <span class="track-plain-tag mono-tag">PRIVATE &amp; VERIFIABLE</span>
               <button type="button" class="link-btn inspect-track-btn" data-track-id="participatory-budget">
-                Inspect 7-day brief →
+                See how →
               </button>
             </div>
           </article>
 
           <article class="track-card" data-track-category="infra">
-            <div class="track-meta">
-              <span class="badge badge-amber mono-tag">INFRASTRUCTURE</span>
-              <span class="mono-tag muted-text">GLOBAL CITIES</span>
+            <div class="track-icon-row">
+              <div class="track-icon icon-amber" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <span class="badge badge-amber mono-tag">PUBLIC WORKS</span>
             </div>
-            <h3>Public Procurement &amp; Milestone Watch</h3>
+            <h3>City Repair &amp; Budget Tracker</h3>
             <p>
-              Cryptographically timestamped civic portal linking municipal infrastructure tenders to
-              geo-tagged citizen photo attestations and milestone escrow.
+              Neighbors upload timestamped photos of finished roads or schools so everyone can
+              verify public budgets were actually delivered.
             </p>
-            <div class="track-stack mono-tag">
-              <span>EAS</span>
-              <span>IPFS Logs</span>
-              <span>Civic Map</span>
-            </div>
             <div class="track-foot">
+              <span class="track-plain-tag mono-tag">TAMPER-PROOF LOGS</span>
               <button type="button" class="link-btn inspect-track-btn" data-track-id="tender-watch">
-                Inspect 7-day brief →
+                See how →
               </button>
             </div>
           </article>
 
           <article class="track-card" data-track-category="finance">
-            <div class="track-meta">
-              <span class="badge badge-accent mono-tag">FINANCIAL INCLUSION</span>
-              <span class="mono-tag muted-text">AFRICA &amp; SOUTH ASIA</span>
+            <div class="track-icon-row">
+              <div class="track-icon icon-accent" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+              </div>
+              <span class="badge badge-accent mono-tag">MONEY &amp; PAY</span>
             </div>
-            <h3>Digital ROSCA &amp; Community Credit Circles</h3>
+            <h3>Community Savings Circles</h3>
             <p>
-              Modernize trusted savings circles (Chamas, Tandas, Chit Funds) with social recovery,
-              transparent payout queues, and portable credit proofs.
+              Bring neighborhood savings groups (Chamas, Tandas) onto a shared digital record with
+              clear turn schedules and safety locks.
             </p>
-            <div class="track-stack mono-tag">
-              <span>Safe Multisig</span>
-              <span>Offline PWA</span>
-              <span>Attestations</span>
-            </div>
             <div class="track-foot">
+              <span class="track-plain-tag mono-tag">SHARED GROUP SAFETY</span>
               <button type="button" class="link-btn inspect-track-btn" data-track-id="rosca-circles">
-                Inspect 7-day brief →
+                See how →
               </button>
             </div>
           </article>
 
           <article class="track-card" data-track-category="climate">
-            <div class="track-meta">
-              <span class="badge badge-emerald mono-tag">CLIMATE &amp; RELIEF</span>
-              <span class="mono-tag muted-text">URBAN CORRIDORS</span>
+            <div class="track-icon-row">
+              <div class="track-icon icon-emerald" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg>
+              </div>
+              <span class="badge badge-emerald mono-tag">CLIMATE &amp; AID</span>
             </div>
-            <h3>Citizen Air &amp; Water Quality Attestation</h3>
+            <h3>Trusted Air &amp; Water Sensors</h3>
             <p>
-              Low-cost community sensors signing tamper-evident environmental telemetry directly to
-              public dashboards for residents and investigative journalists.
+              Low-cost community air sensors lock readings into a public record so pollution data
+              can never be quietly deleted.
             </p>
-            <div class="track-stack mono-tag">
-              <span>Signed IoT</span>
-              <span>Open Archive</span>
-              <span>Alert Feed</span>
-            </div>
             <div class="track-foot">
+              <span class="track-plain-tag mono-tag">OPEN PUBLIC DATA</span>
               <button type="button" class="link-btn inspect-track-btn" data-track-id="air-water-depin">
-                Inspect 7-day brief →
+                See how →
               </button>
             </div>
           </article>
@@ -532,16 +590,15 @@
       </div>
     </section>
 
-    <!-- 5. Week -1 Schedule (Interactive 8-Day Flow) -->
+    <!-- 6. Week -1 Schedule -->
     <section class="section" id="sprint">
       <div class="container">
         <div class="section-top">
           <div>
-            <span class="section-kicker mono-tag">WEEK -1 SCHEDULE</span>
-            <h2>From Arrival to Conference Launch</h2>
+            <span class="section-kicker mono-tag">7-DAY RHYTHM</span>
+            <h2>Inside Week -1: Day by Day</h2>
             <p class="section-desc">
-              A disciplined 7-day cadence moving from neighborhood field immersion to a public-goods
-              showcase when Devcon or ETHGlobal doors open.
+              Click any day to see how squads move from listening to a working local app.
             </p>
           </div>
         </div>
@@ -550,15 +607,15 @@
           <div class="schedule-days" role="tablist" aria-label="Week -1 Sprint Schedule">
             <button type="button" class="day-tab active" role="tab" aria-selected="true" data-day="-07">
               <span class="mono-tag">DAY -07</span>
-              <strong>Immersion</strong>
+              <strong>Meet &amp; Listen</strong>
             </button>
             <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="-06">
               <span class="mono-tag">DAY -06</span>
-              <strong>Architecture</strong>
+              <strong>Simple Design</strong>
             </button>
             <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="-05">
               <span class="mono-tag">DAY -05</span>
-              <strong>Core Sprint</strong>
+              <strong>Build Core App</strong>
             </button>
             <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="-04">
               <span class="mono-tag">DAY -04</span>
@@ -566,11 +623,11 @@
             </button>
             <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="-03">
               <span class="mono-tag">DAY -03</span>
-              <strong>Localization</strong>
+              <strong>Local Language</strong>
             </button>
             <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="-02">
               <span class="mono-tag">DAY -02</span>
-              <strong>OSS Handoff</strong>
+              <strong>Team Handoff</strong>
             </button>
             <button type="button" class="day-tab" role="tab" aria-selected="false" data-day="-01">
               <span class="mono-tag">DAY -01</span>
@@ -584,27 +641,26 @@
 
           <div class="schedule-panel" id="sprintDetail" aria-live="polite">
             <div class="schedule-panel-top">
-              <span class="badge badge-emerald mono-tag" id="sprintDayCode">DAY -07 // IMMERSION</span>
-              <span class="mono-tag muted-text" id="sprintMilestone">DELIVERABLE: PROBLEM CHARTER</span>
+              <span class="badge badge-emerald mono-tag" id="sprintDayCode">DAY -07 // LISTEN</span>
+              <span class="mono-tag muted-text" id="sprintMilestone">GOAL: SHARED PLAN</span>
             </div>
-            <h3 id="sprintTitle">Arrival, Neighborhood Immersion &amp; Host Partner Roundtable</h3>
+            <h3 id="sprintTitle">Arrive Early &amp; Walk the Neighborhood</h3>
             <p id="sprintSummary">
-              Fellows move into the residency house seven days before the main conference. Local
-              NGOs, municipal researchers, and grassroots organizers lead field walks and walk
-              through the real human, legal, and connectivity constraints behind each issue.
+              Seven days before the conference opens, local nonprofits and residents host city walks
+              so builders understand real daily constraints before writing a single line of code.
             </p>
             <div class="schedule-blocks">
               <div class="schedule-block">
                 <span class="mono-tag">MORNING</span>
-                <p id="sprintMorning">City briefing, neighborhood site visits, and stakeholder interviews.</p>
+                <p id="sprintMorning">Neighborhood visits and conversations with local partners.</p>
               </div>
               <div class="schedule-block">
                 <span class="mono-tag">AFTERNOON</span>
-                <p id="sprintAfternoon">Squad formation pairing local domain leads with protocol &amp; UI builders.</p>
+                <p id="sprintAfternoon">Form small squads mixing local experts and engineers.</p>
               </div>
               <div class="schedule-block">
                 <span class="mono-tag">EVENING</span>
-                <p id="sprintEvening">Communal dinner + open problem charter sign-off with host partners.</p>
+                <p id="sprintEvening">Group dinner and agree on a realistic 7-day build goal.</p>
               </div>
             </div>
           </div>
@@ -612,32 +668,28 @@
       </div>
     </section>
 
-    <!-- 6. Playbooks & Community Roles (ETHGlobal Guides / Resources Pattern) -->
+    <!-- 7. Playbooks / Three Roles -->
     <section class="section section-alt" id="playbooks">
       <div class="container">
         <div class="section-top">
           <div>
-            <span class="section-kicker mono-tag">COMMUNITY &amp; PLAYBOOKS</span>
-            <h2>Three Ways Into Week -1</h2>
-            <p class="section-desc">
-              Like ETHGlobal cohorts, every Plyavi residency runs on high-intent builders, grounded
-              local hosts, and aligned public-goods stewards.
-            </p>
+            <span class="section-kicker mono-tag">WHO JOINS</span>
+            <h2>Three Ways to Take Part</h2>
           </div>
         </div>
 
         <div class="playbooks-grid">
           <article class="playbook-card">
-            <span class="badge badge-emerald mono-tag">01 · BUILDER FELLOWS</span>
-            <h3>Engineers, ZK Researchers &amp; Designers</h3>
-            <p>
-              Already flying in for Devcon or ETHGlobal? Arrive 7 days early, live with 15–25
-              builders, and ship open-source tools tested with real host-city residents.
-            </p>
+            <div class="playbook-icon icon-emerald" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <span class="badge badge-emerald mono-tag">01 · BUILDERS</span>
+            <h3>Developers &amp; Designers</h3>
+            <p>Fly in 7 days early before Devcon or ETHGlobal and build tools people actually use.</p>
             <ul class="playbook-list">
-              <li>Shared residency house &amp; need-based travel stipends</li>
-              <li>Direct field access to NGOs and pilot users</li>
-              <li>Showcase slot during main conference week</li>
+              <li>Shared workspace &amp; meals</li>
+              <li>Travel stipends for local devs</li>
+              <li>Live showcase during main event</li>
             </ul>
             <button type="button" class="btn btn-primary" data-open-modal="builder">
               Apply as Fellow →
@@ -645,97 +697,91 @@
           </article>
 
           <article class="playbook-card">
-            <span class="badge badge-accent mono-tag">02 · HOST-COUNTRY PARTNERS</span>
-            <h3>NGOs, Civic Labs &amp; Grassroots Leaders</h3>
-            <p>
-              Bring the real bottleneck in your city—from flood mutual aid to municipal tender
-              transparency—and co-direct a dedicated engineering squad for seven days.
-            </p>
+            <div class="playbook-icon icon-accent" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <span class="badge badge-accent mono-tag">02 · LOCAL PARTNERS</span>
+            <h3>NGOs &amp; City Groups</h3>
+            <p>Share a local bottleneck. No tech background required—our teams build with you.</p>
             <ul class="playbook-list">
-              <li>Plain-language problem scoping (no crypto jargon needed)</li>
-              <li>100% open-source codebase &amp; maintainer training</li>
-              <li>Follow-on introductions to Gitcoin, Octant &amp; RetroPGF</li>
+              <li>Plain-English problem scoping</li>
+              <li>100% free open-source code</li>
+              <li>Training to run it long-term</li>
             </ul>
             <button type="button" class="btn btn-secondary" data-open-modal="partner">
-              Submit Local Issue →
+              Share Local Issue →
             </button>
           </article>
 
           <article class="playbook-card">
-            <span class="badge badge-blue mono-tag">03 · ECOSYSTEM STEWARDS</span>
-            <h3>L2s, Foundations &amp; Public Goods DAOs</h3>
-            <p>
-              Shift conference side-event budgets into tangible civic prototypes. Back host-country
-              builder stipends, residency housing, and track bounties.
-            </p>
+            <div class="playbook-icon icon-blue" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <span class="badge badge-blue mono-tag">03 · SUPPORTERS</span>
+            <h3>Foundations &amp; Sponsors</h3>
+            <p>Fund local builder housing, stipends, and open-source tools instead of party swag.</p>
             <ul class="playbook-list">
-              <li>Underwrite a dedicated country problem track</li>
-              <li>Embed technical mentors &amp; protocol tooling</li>
-              <li>Co-host the Day 00 City Public Goods Demo</li>
+              <li>Back a host-country track</li>
+              <li>Provide engineering mentors</li>
+              <li>Public impact report after launch</li>
             </ul>
             <button type="button" class="btn btn-secondary" data-open-modal="sponsor">
-              Partner With Plyavi →
+              Partner With Us →
             </button>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 7. FAQ Section -->
+    <!-- 8. Beginner-Friendly FAQ -->
     <section class="section" id="faq">
       <div class="container faq-layout">
         <div class="faq-intro">
-          <span class="section-kicker mono-tag">ETHOS &amp; FAQ</span>
-          <h2>Built with the host city, not parachuted in.</h2>
-          <p>
-            How Plyavi ensures pre-conference sprints deliver practical, community-owned software
-            rather than throwaway hackathon demos.
-          </p>
+          <span class="section-kicker mono-tag">FAQ</span>
+          <h2>Common Questions</h2>
+          <p>Clear answers for both Web3 newcomers and experienced builders.</p>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>Why run Plyavi one week before Devcon or ETHGlobal?</summary>
+            <summary>Do I need to understand crypto or Web3 to suggest a local issue?</summary>
             <div class="faq-body">
               <p>
-                Conference week is too fragmented for deep civic engineering. Arriving on
-                <strong>Day -07</strong> uses flights builders are already taking to create seven
-                focused build days—then uses Conference Week (Day 00 onward) to connect the shipped
-                prototypes to global mentors, auditors, and public-goods funding.
+                Not at all. Local nonprofits, journalists, and community organizers describe the
+                real-world problem in plain language—and our engineers design apps that feel just
+                like normal mobile websites.
               </p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>How do you prevent "parachute tech" that ignores local realities?</summary>
+            <summary>Why arrive one week before Devcon or ETHGlobal?</summary>
             <div class="faq-body">
               <p>
-                Every problem brief is scoped 6–8 weeks ahead with local NGOs, journalists, or
-                municipal researchers in the host country. At least half of each cohort's seats are
-                held for local and regional developers, and Day -04 is dedicated to live
-                neighborhood field testing.
+                During conference week, everyone is busy with talks and meetups. Arriving 7 days
+                early gives teams quiet time to listen, build, and test with local residents—then
+                use the main conference to find long-term funding and partners.
               </p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>Does every project have to put everything on-chain?</summary>
+            <summary>Why use Web3 at all if normal apps work fine?</summary>
             <div class="faq-body">
               <p>
-                No. On-chain and ZK components are used strictly where neutral verification,
-                privacy, or borderless escrow solves a real bottleneck—paired with resilient
-                mobile PWAs, local languages, and offline-friendly UX.
+                Whenever a normal app is better, we use normal web tools. We only add Web3 pieces
+                when a community truly needs tamper-proof public records, private voting, or instant
+                zero-fee transfers without middlemen.
               </p>
             </div>
           </details>
 
           <details class="faq-item">
-            <summary>Who owns the code and are stipends available?</summary>
+            <summary>Who owns what gets built during the 7 days?</summary>
             <div class="faq-body">
               <p>
-                All code ships under MIT or Apache-2.0 open-source licenses with operator handoff
-                guides on Day -02. Workspace and communal meals are provided for fellows, alongside
-                steward-backed housing and travel stipends prioritized for local builders.
+                Everything is released free and open source so local organizations and cities can
+                keep using, hosting, and adapting the tools long after the conference ends.
               </p>
             </div>
           </details>
@@ -743,16 +789,13 @@
       </div>
     </section>
 
-    <!-- 8. Dispatch / "Get on the List" Section (ETHGlobal Pre-Footer Pattern) -->
+    <!-- 9. Dispatch / "Get on the List" -->
     <section class="dispatch-section">
       <div class="container dispatch-box">
         <div class="dispatch-copy">
-          <span class="mono-tag badge badge-emerald">COHORT DISPATCH</span>
-          <h2>Get notified when the next Week -1 opens.</h2>
-          <p>
-            Receive host-city announcements, local issue calls, and fellow application windows
-            ahead of Devcon, ETHGlobal, and regional ETH summits.
-          </p>
+          <span class="mono-tag badge badge-emerald">COHORT UPDATES</span>
+          <h2>Get notified for the next host city.</h2>
+          <p>Short updates when new Week -1 locations and local issue calls open.</p>
         </div>
         <form class="dispatch-form" id="dispatchForm" novalidate>
           <div class="dispatch-inputs">
@@ -761,7 +804,7 @@
               type="email"
               id="dispatchEmail"
               name="dispatchEmail"
-              placeholder="builder@domain.xyz"
+              placeholder="you@domain.xyz"
               required
             />
             <button type="submit" class="btn btn-primary">Get on the list</button>
@@ -772,7 +815,7 @@
     </section>
   </main>
 
-  <!-- 9. Multi-Column Footer (ETHGlobal Architecture) -->
+  <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
@@ -784,31 +827,29 @@
           </span>
         </a>
         <p class="footer-tagline">
-          A pre-conference Web3 civic residency arriving 7 days before Devcon, ETHGlobal, and
-          flagship ETH events to build with the host country.
+          Arriving 7 days before Devcon, ETHGlobal, and major ETH events to build free local tools
+          with the host city.
         </p>
       </div>
 
       <div class="footer-col">
         <span class="footer-heading mono-tag">RESIDENCIES</span>
+        <a href="#how-it-works">How It Works</a>
         <a href="#residencies">Upcoming Circuits</a>
-        <a href="#residencies">Devcon Week -1</a>
-        <a href="#residencies">ETHGlobal Pre-Sprint</a>
-        <a href="#residencies">Regional ETHConfs</a>
+        <a href="#sprint">7-Day Plan</a>
       </div>
 
       <div class="footer-col">
-        <span class="footer-heading mono-tag">PROGRAM</span>
+        <span class="footer-heading mono-tag">EXAMPLES</span>
         <a href="#tracks">Problem Tracks</a>
-        <a href="#sprint">7-Day Cadence</a>
-        <a href="#playbooks">Playbooks</a>
-        <a href="#faq">Ethos &amp; FAQ</a>
+        <a href="#playbooks">Who Joins</a>
+        <a href="#faq">FAQ</a>
       </div>
 
       <div class="footer-col">
-        <span class="footer-heading mono-tag">PARTICIPATE</span>
+        <span class="footer-heading mono-tag">JOIN IN</span>
         <button type="button" class="footer-btn" data-open-modal="builder">Apply as Fellow</button>
-        <button type="button" class="footer-btn" data-open-modal="partner">Propose Local Issue</button>
+        <button type="button" class="footer-btn" data-open-modal="partner">Share Local Issue</button>
         <button type="button" class="footer-btn" data-open-modal="sponsor">Become a Steward</button>
         <a href="https://github.com/plakshaa/plyavi" target="_blank" rel="noopener noreferrer">
           GitHub Repository ↗
@@ -817,7 +858,7 @@
     </div>
 
     <div class="container footer-bottom mono-tag">
-      <span>© 2026 PLYAVI RESIDENCY · OPEN-SOURCE CIVIC INFRASTRUCTURE</span>
+      <span>© 2026 PLYAVI RESIDENCY · BUILT FOR HOST CITIES</span>
       <span>DAY -07 → DAY 00</span>
     </div>
   </footer>
@@ -838,7 +879,7 @@
         <p class="modal-lead" id="circuitModalDesc"></p>
         <div class="brief-grid">
           <div class="brief-box">
-            <span class="mono-tag">PRE-EVENT WINDOW</span>
+            <span class="mono-tag">TIMING</span>
             <p id="circuitModalWindow"></p>
           </div>
           <div class="brief-box">
@@ -846,16 +887,16 @@
             <p id="circuitModalCohort"></p>
           </div>
           <div class="brief-box">
-            <span class="mono-tag">PRIORITY COUNTRY ISSUES</span>
+            <span class="mono-tag">FOCUS AREAS</span>
             <p id="circuitModalIssues"></p>
           </div>
           <div class="brief-box">
-            <span class="mono-tag">TECHNICAL CONSTRAINTS</span>
+            <span class="mono-tag">DESIGN PRIORITIES</span>
             <p id="circuitModalConstraints"></p>
           </div>
         </div>
         <div class="brief-section">
-          <span class="mono-tag">COMMON STACK PRIMITIVES</span>
+          <span class="mono-tag">BUILDING BLOCKS</span>
           <div class="track-stack mono-tag" id="circuitModalTags"></div>
         </div>
       </div>
@@ -873,7 +914,7 @@
     <div class="modal-panel modal-panel-wide">
       <div class="modal-header">
         <div>
-          <span class="mono-tag modal-kicker" id="trackModalCode">TRK-01 // PROBLEM BRIEF</span>
+          <span class="mono-tag modal-kicker" id="trackModalCode">TRK-01 // BRIEF</span>
           <h2 id="trackModalTitle">Track Title</h2>
         </div>
         <button type="button" class="modal-close" data-close-modal="trackModal" aria-label="Close problem brief">
@@ -882,28 +923,28 @@
       </div>
       <div class="modal-body">
         <div class="brief-section">
-          <span class="mono-tag">LOCAL REALITY &amp; PROBLEM STATEMENT</span>
+          <span class="mono-tag">THE EVERYDAY PROBLEM</span>
           <p id="trackModalProblem"></p>
         </div>
         <div class="brief-grid">
           <div class="brief-box">
-            <span class="mono-tag">WHY WEB3 HELPS</span>
+            <span class="mono-tag">WHY DIGITAL PROOF HELPS</span>
             <p id="trackModalWhy"></p>
           </div>
           <div class="brief-box">
-            <span class="mono-tag">7-DAY MVP DELIVERABLE</span>
+            <span class="mono-tag">WHAT SHIPS IN 7 DAYS</span>
             <p id="trackModalMvp"></p>
           </div>
         </div>
         <div class="brief-section">
-          <span class="mono-tag">IDEAL SQUAD ROLES</span>
+          <span class="mono-tag">PEOPLE NEEDED</span>
           <div class="track-stack mono-tag" id="trackModalRoles"></div>
         </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-secondary" data-close-modal="trackModal">Close</button>
         <button type="button" class="btn btn-primary" id="applyToTrackBtn">
-          Apply to Build This Track →
+          Apply to Help Build This →
         </button>
       </div>
     </div>
@@ -930,7 +971,7 @@
           Local Issue / NGO
         </button>
         <button type="button" class="modal-tab" data-modal-tab="sponsor" role="tab" aria-selected="false">
-          Steward / Sponsor
+          Supporter
         </button>
       </div>
 
@@ -942,68 +983,68 @@
               <input type="text" name="builderName" placeholder="e.g., Mateo Alvarez" required />
             </label>
             <label>
-              <span>Email or Telegram / Farcaster *</span>
+              <span>Email or Telegram *</span>
               <input type="text" name="builderContact" placeholder="mateo@domain.xyz / @mateo" required />
             </label>
           </div>
           <div class="form-row">
             <label>
-              <span>Primary Craft *</span>
+              <span>Your Skillset *</span>
               <select name="builderRole">
                 <option value="Protocol / Smart Contracts">Protocol / Smart Contracts</option>
-                <option value="Full-Stack / Mobile PWA">Full-Stack / Mobile PWA</option>
-                <option value="ZK / Privacy / Identity">ZK / Privacy / Identity</option>
-                <option value="Civic Product Designer / UX">Civic Product Designer / UX</option>
-                <option value="Local Field Researcher">Local Field Researcher</option>
+                <option value="Full-Stack / Mobile PWA">Full-Stack / Mobile Web</option>
+                <option value="ZK / Privacy / Identity">Privacy &amp; Identity</option>
+                <option value="Civic Product Designer / UX">Product Designer / UX</option>
+                <option value="Local Field Researcher">Local Community Researcher</option>
               </select>
             </label>
             <label>
-              <span>Target ETHConf Circuit *</span>
+              <span>Preferred Event *</span>
               <select name="builderCircuit">
                 <option value="Devcon Week -1">Devcon Week -1</option>
                 <option value="ETHGlobal Flagship Week -1">ETHGlobal Flagship Week -1</option>
-                <option value="EthCC / European Civic">EthCC / European Civic</option>
+                <option value="EthCC / European Civic">EthCC / European Cities</option>
                 <option value="Regional (ETHKenya / ETHIndia / ETHLatam)">Regional ETHConf</option>
               </select>
             </label>
           </div>
           <label>
-            <span>GitHub, Portfolio, or Shipped Public Goods Link *</span>
+            <span>GitHub, Portfolio, or Past Project Link *</span>
             <input type="url" name="builderLink" placeholder="https://github.com/..." required />
           </label>
           <label>
-            <span>Which host-country problem do you want to work on during Week -1? *</span>
+            <span>Which city issue would you like to help solve? *</span>
             <textarea
               name="builderPitch"
               rows="3"
-              placeholder="Describe the civic or infrastructure issue and what you could ship in 7 days..."
+              placeholder="Share the problem you care about and what you'd build in 7 days..."
               required
             ></textarea>
           </label>
           <label class="checkbox-label">
             <input type="checkbox" name="builderEarly" checked />
-            <span>I can commit to arriving 7 full days before the main conference begins.</span>
+            <span>I can arrive 7 days before the main conference begins.</span>
           </label>
         </div>
 
         <div class="form-pane" data-pane="partner" hidden>
           <div class="form-row">
             <label>
-              <span>Organization / Collective Name *</span>
+              <span>Organization or Group Name *</span>
               <input type="text" name="partnerOrg" placeholder="e.g., Buenos Aires Civic Lab" />
             </label>
             <label>
-              <span>Host Country &amp; City *</span>
+              <span>Country &amp; City *</span>
               <input type="text" name="partnerCity" placeholder="e.g., Buenos Aires, Argentina" />
             </label>
           </div>
           <div class="form-row">
             <label>
-              <span>Contact Person &amp; Email *</span>
+              <span>Contact Name &amp; Email *</span>
               <input type="text" name="partnerContact" placeholder="Name · email@org.org" />
             </label>
             <label>
-              <span>Nearest Major ETH Event</span>
+              <span>Nearest ETH Event</span>
               <select name="partnerEvent">
                 <option value="Devcon">Devcon</option>
                 <option value="ETHGlobal">ETHGlobal</option>
@@ -1013,19 +1054,19 @@
             </label>
           </div>
           <label>
-            <span>Describe the local issue in your country/city *</span>
+            <span>Describe the local issue in plain words *</span>
             <textarea
               name="partnerIssue"
               rows="3"
-              placeholder="Who faces this problem daily, and what currently blocks a solution?"
+              placeholder="Who faces this problem daily, and what makes it hard right now?"
             ></textarea>
           </label>
           <label>
-            <span>What would a 7-day open-source prototype unlock for your community?</span>
+            <span>How would a simple free app help your community?</span>
             <textarea
               name="partnerOutcome"
               rows="2"
-              placeholder="e.g., Faster flood aid disbursement, transparent municipal tender tracking..."
+              placeholder="e.g., Faster flood aid payouts, transparent neighborhood project tracking..."
             ></textarea>
           </label>
         </div>
@@ -1033,7 +1074,7 @@
         <div class="form-pane" data-pane="sponsor" hidden>
           <div class="form-row">
             <label>
-              <span>Foundation / Protocol / DAO *</span>
+              <span>Organization / Foundation *</span>
               <input type="text" name="sponsorOrg" placeholder="e.g., Public Goods Guild" />
             </label>
             <label>
@@ -1042,12 +1083,12 @@
             </label>
           </div>
           <label>
-            <span>Support Model</span>
+            <span>How would you like to help?</span>
             <select name="sponsorSupport">
-              <option value="Sponsor a Host-Country Problem Track">Sponsor a Host-Country Problem Track</option>
-              <option value="Fund Local Builder Housing & Travel Stipends">Fund Local Builder Housing &amp; Travel Stipends</option>
-              <option value="Co-host Residency House + Day 00 Showcase">Co-host Residency House + Day 00 Showcase</option>
-              <option value="Provide Technical Mentors & Grants Pool">Provide Technical Mentors &amp; Grants Pool</option>
+              <option value="Sponsor a Host-Country Problem Track">Sponsor a City Problem Track</option>
+              <option value="Fund Local Builder Housing & Travel Stipends">Fund Housing &amp; Travel Stipends</option>
+              <option value="Co-host Residency House + Day 00 Showcase">Co-host Residency House &amp; Demo</option>
+              <option value="Provide Technical Mentors & Grants Pool">Provide Mentors &amp; Micro-Grants</option>
             </select>
           </label>
           <label>
@@ -1055,7 +1096,7 @@
             <textarea
               name="sponsorNotes"
               rows="3"
-              placeholder="Share which upcoming Devcon, ETHGlobal, or regional summit you want to support..."
+              placeholder="Tell us which upcoming Devcon, ETHGlobal, or regional summit you'd like to back..."
             ></textarea>
           </label>
         </div>
@@ -1065,23 +1106,22 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-secondary" data-close-modal="applyModal">Cancel</button>
           <button type="submit" class="btn btn-primary" id="submitApplicationBtn">
-            Generate Application Dossier →
+            Prepare Submission →
           </button>
         </div>
       </form>
 
       <div class="modal-body receipt-pane" id="receiptPane" hidden>
-        <div class="badge badge-emerald mono-tag">APPLICATION RECORD PREPARED</div>
-        <h3>Ready for Cohort Review</h3>
+        <div class="badge badge-emerald mono-tag">SUBMISSION READY</div>
+        <h3>Ready to Send</h3>
         <p>
-          Your Plyavi Residency submission has been validated and formatted below. Copy your
-          structured brief to send via intake channel—or connect a webhook in
-          <code>app.js</code> for live server submission.
+          Your submission summary is ready below. Copy it to send directly via email or intake
+          channel.
         </p>
         <pre class="receipt-preview" id="receiptPreview"></pre>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" id="resetApplicationBtn">Edit / New Entry</button>
-          <button type="button" class="btn btn-primary" id="copyReceiptBtn">Copy Dossier JSON</button>
+          <button type="button" class="btn btn-secondary" id="resetApplicationBtn">Edit Entry</button>
+          <button type="button" class="btn btn-primary" id="copyReceiptBtn">Copy Summary</button>
         </div>
       </div>
     </div>
