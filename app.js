@@ -16,13 +16,13 @@
   };
 
   const DAYS = [
-    { n: 'Day −7', label: 'Listen', img: 'listen', title: 'Walk the neighbourhood.', summary: 'Local groups show us the problem where it happens, before anyone writes code.', plan: ['Street visits with local groups.', 'Form small teams: locals plus builders.', 'Dinner. Agree one goal for the week.'] },
-    { n: 'Day −6', label: 'Design', video: 'workshop', title: 'Sketch it for cheap phones.', summary: 'Old phones, weak internet, local languages. The design starts there.', plan: ['Sketch screens with the local group.', 'Decide what really needs a public record.', 'Cut every confusing word.'] },
-    { n: 'Day −5', label: 'Build', video: 'coding', title: 'Build the core.', summary: 'A full build day. Payments, voting or public records: whatever the problem needs.', plan: ['Build the main logic and safety checks.', 'Connect screens, local currency, offline mode.', 'Quick check-in to unblock each other.'] },
-    { n: 'Day −4', label: 'Test', img: 'test', title: 'Test it on the street.', summary: 'Real people try it on their own phones. We watch, and fix what confuses them.', plan: ['Testing sessions with translators.', 'Fix confusing words and slow screens.', 'Change the plan based on what we saw.'] },
-    { n: 'Day −3', label: 'Translate', img: 'translate', title: 'Make it local and reliable.', summary: 'Every screen in the local language. Money and votes checked twice.', plan: ['Translate and test on budget phones.', 'Security checks with the local group.', 'No new features from here.'] },
-    { n: 'Day −2', label: 'Hand over', img: 'handover', title: 'Train the people who will run it.', summary: 'Code goes public with a plain guide. Locals learn to run and update it.', plan: ['Publish the code and a setup checklist.', 'Train the local group to run it.', 'Draft grant applications for later.'] },
-    { n: 'Day −1', label: 'City demo', img: 'demo', title: 'Show the city first.', summary: 'Before conference visitors arrive, the neighbours who helped see it first.', plan: ['Final polish and printed quick-start sheets.', 'Practise explaining it simply.', 'Demo night with the neighbourhood.'] },
+    { n: 'Day 7', label: 'Listen', img: 'listen', title: 'Walk the neighbourhood.', summary: 'Local groups show us the problem where it happens, before anyone writes code.', plan: ['Street visits with local groups.', 'Form small teams: locals plus builders.', 'Dinner. Agree one goal for the week.'] },
+    { n: 'Day 6', label: 'Design', video: 'workshop', title: 'Sketch it for cheap phones.', summary: 'Old phones, weak internet, local languages. The design starts there.', plan: ['Sketch screens with the local group.', 'Decide what really needs a public record.', 'Cut every confusing word.'] },
+    { n: 'Day 5', label: 'Build', video: 'coding', title: 'Build the core.', summary: 'A full build day. Payments, voting or public records: whatever the problem needs.', plan: ['Build the main logic and safety checks.', 'Connect screens, local currency, offline mode.', 'Quick check-in to unblock each other.'] },
+    { n: 'Day 4', label: 'Test', img: 'test', title: 'Test it on the street.', summary: 'Real people try it on their own phones. We watch, and fix what confuses them.', plan: ['Testing sessions with translators.', 'Fix confusing words and slow screens.', 'Change the plan based on what we saw.'] },
+    { n: 'Day 3', label: 'Translate', img: 'translate', title: 'Make it local and reliable.', summary: 'Every screen in the local language. Money and votes checked twice.', plan: ['Translate and test on budget phones.', 'Security checks with the local group.', 'No new features from here.'] },
+    { n: 'Day 2', label: 'Hand over', img: 'handover', title: 'Train the people who will run it.', summary: 'Code goes public with a plain guide. Locals learn to run and update it.', plan: ['Publish the code and a setup checklist.', 'Train the local group to run it.', 'Draft grant applications for later.'] },
+    { n: 'Day 1', label: 'City demo', img: 'demo', title: 'Show the city first.', summary: 'Before conference visitors arrive, the neighbours who helped see it first.', plan: ['Final polish and printed quick-start sheets.', 'Practise explaining it simply.', 'Demo night with the neighbourhood.'] },
     { n: 'Day 0', label: 'Showcase', img: 'showcase', title: 'The conference opens.', summary: 'Finished tools meet funders, reviewers and mentors who can take them further.', plan: ['Teams show what they built.', 'Meet grant programmes and backers.', 'Stay in touch as pilots grow.'] }
   ];
 
@@ -101,17 +101,19 @@
 
   /* ---------- Theme ---------- */
   const themeToggle = $('#themeToggle');
-  function syncTheme() {
-    const dark = root.getAttribute('data-theme') === 'dark';
-    themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-  }
-  themeToggle.addEventListener('click', () => {
-    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('plyavi-theme', next); } catch (e) { /* storage blocked */ }
+  if (themeToggle) {
+    const syncTheme = () => {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    };
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('plyavi-theme', next); } catch (e) { /* storage blocked */ }
+      syncTheme();
+    });
     syncTheme();
-  });
-  syncTheme();
+  }
 
   /* ---------- Header & active section ---------- */
   const topbar = $('#topbar');
@@ -162,7 +164,7 @@
         liveText.textContent = label + ' · starts in ' + d + (d === 1 ? ' day' : ' days');
       } else if (now < dayZero) {
         const d = Math.ceil((dayZero - now) / 864e5);
-        liveText.textContent = label + ' · live now, Day −' + d;
+        liveText.textContent = label + ' · live now, Day ' + d;
       } else {
         liveText.textContent = 'Announcing soon';
       }
@@ -259,7 +261,7 @@
   /* ---------- Tracks ---------- */
   const tracksGrid = $('#tracksGrid');
   tracksGrid.innerHTML = TRACKS.map((t) => (
-    '<article class="track reveal" data-cat="' + t.cat + '">' +
+    '<article class="track reveal" data-cat="' + t.cat + '" data-photo="' + t.photo + '" tabindex="-1">' +
       '<figure class="track__img"><picture><source type="image/webp" srcset="assets/photos/' + t.photo + '-720.webp" /><img src="assets/photos/' + t.photo + '-1200.jpg" width="1200" height="750" alt="" loading="lazy" decoding="async" /></picture></figure>' +
       '<div class="track__top"><span class="track__path">~/ ' + t.id + '</span><span class="tag tag--' + t.cat + '">' + t.catLabel + '</span></div>' +
       '<h3 class="track__t">' + t.title + '</h3>' +
