@@ -1,6 +1,6 @@
 # Plyavi Residency
 
-Website for **Plyavi**, a Week −1 civic residency: visiting builders and local partners arrive seven days before Devcon, ETHGlobal, EthCC and regional Ethereum events to ship free, open-source tools for the host city.
+Website for **Plyavi**, a civic build week: visiting builders and local partners arrive seven days before Devcon, ETHGlobal, EthCC and regional Ethereum events to ship free, open-source tools for the host city.
 
 The page is static HTML, CSS and JavaScript with no build step.
 
@@ -8,12 +8,13 @@ The page is static HTML, CSS and JavaScript with no build step.
 
 | File | What it holds |
 | --- | --- |
-| `index.html` | All page content and markup, including the inline clouds, Day −7 → Day 0 squiggle and route map |
-| `styles.css` | Design system: sky gradient and clouds, warm off-white paper, deep green ink, one yellow accent; night sky in dark mode. Newsreader / Inter Tight / JetBrains Mono |
-| `app.js` | Day-by-day list, filters, problem briefs, application and sign-up forms, theme |
-| `assets/` | Risograph illustrations (WebP + JPEG, two sizes), favicon, social card (`og.jpg`) |
+| `index.html` | All page content and markup |
+| `styles.css` | Design system: black, white and forest-green panels, cobalt and violet tiles, one orange accent, square corners. Geist / Geist Mono |
+| `app.js` | Day-by-day tabs, filters, problem briefs, application and sign-up forms |
+| `quant.js` | Canvas tile effects: hero and Day 0 mosaics, week skyline, day-photo reveal, scan line, tile globe, footer wordmark |
+| `assets/` | Stock photos and videos (see `CREDITS.md`), favicon, social card (`og.jpg`) |
 
-Page order: sky hero with Apply, the Day −7 → Day 0 squiggle, the problem and our fix, how it works, the offer, who it is for, the week, problems we fix, cities, partners, FAQ, a Day 0 closing block and the sign-up band.
+Page order: tile-mosaic hero, the problem and our fix, how it works, the week, problems we fix (with the scan line), the offer, who it is for, cities (tile globe), partners, FAQ, and a Day 0 closing block with the sign-up form.
 
 ## Before launch
 
@@ -29,7 +30,7 @@ const CONFIG = {
 
 - With `formEndpoint` set, applications, partner briefs, sponsor enquiries and the sign-up form are sent as JSON (each payload has a `type` and `role`).
 - Without it, applicants see their details with Copy and (if `contactEmail` is set) Send by email buttons.
-- Setting `nextCity` turns the hero chip into a live countdown to Day −07.
+- Setting `nextCity` shows a live countdown in the hero.
 
 Content rules the page follows: only confirmed terms are shown as confirmed, nothing is invented (no stats, partner logos, dates or people). Add those as they become real.
 
