@@ -16,14 +16,14 @@
   };
 
   const DAYS = [
-    { n: 'Day 7', label: 'Listen', img: 'listen', title: 'Walk the neighbourhood.', summary: 'Local groups show us the problem where it happens, before anyone writes code.', plan: ['Street visits with local groups.', 'Form small teams: locals plus builders.', 'Dinner. Agree one goal for the week.'] },
-    { n: 'Day 6', label: 'Design', video: 'workshop', title: 'Sketch it for cheap phones.', summary: 'Old phones, weak internet, local languages. The design starts there.', plan: ['Sketch screens with the local group.', 'Decide what really needs a public record.', 'Cut every confusing word.'] },
-    { n: 'Day 5', label: 'Build', video: 'coding', title: 'Build the core.', summary: 'A full build day. Payments, voting or public records: whatever the problem needs.', plan: ['Build the main logic and safety checks.', 'Connect screens, local currency, offline mode.', 'Quick check-in to unblock each other.'] },
-    { n: 'Day 4', label: 'Test', img: 'test', title: 'Test it on the street.', summary: 'Real people try it on their own phones. We watch, and fix what confuses them.', plan: ['Testing sessions with translators.', 'Fix confusing words and slow screens.', 'Change the plan based on what we saw.'] },
-    { n: 'Day 3', label: 'Translate', img: 'translate', title: 'Make it local and reliable.', summary: 'Every screen in the local language. Money and votes checked twice.', plan: ['Translate and test on budget phones.', 'Security checks with the local group.', 'No new features from here.'] },
-    { n: 'Day 2', label: 'Hand over', img: 'handover', title: 'Train the people who will run it.', summary: 'Code goes public with a plain guide. Locals learn to run and update it.', plan: ['Publish the code and a setup checklist.', 'Train the local group to run it.', 'Draft grant applications for later.'] },
-    { n: 'Day 1', label: 'City demo', img: 'demo', title: 'Show the city first.', summary: 'Before conference visitors arrive, the neighbours who helped see it first.', plan: ['Final polish and printed quick-start sheets.', 'Practise explaining it simply.', 'Demo night with the neighbourhood.'] },
-    { n: 'Day 0', label: 'Showcase', img: 'showcase', title: 'The conference opens.', summary: 'Finished tools meet funders, reviewers and mentors who can take them further.', plan: ['Teams show what they built.', 'Meet grant programmes and backers.', 'Stay in touch as pilots grow.'] }
+    { n: 'Phase 1', label: 'Arrive early', img: 'listen', title: 'Arrive early and scope the city.', summary: 'Local and international builders convene early to inspect a real city or country problem suited for Web3 and Ethereum.', plan: ['Meet local partners and inspect the problem on the street.', 'Pair local context leads with Ethereum engineers.', 'Set one Web3 problem-solving and hackathon target.'] },
+    { n: 'Phase 2', label: 'Architect', video: 'workshop', title: 'Design for the Ethereum ecosystem.', summary: 'We do not build normal Web2 apps. Squads design smart contracts, Layer 2 rails, and onchain proofs tailored to the issue.', plan: ['Define smart-contract logic and privacy rules.', 'Choose Ethereum L2s, wallets, and decentralized storage.', 'Review Web3 architecture across squads.'] },
+    { n: 'Phase 3', label: 'Workshops', video: 'coding', title: 'ETHGlobal sponsor workshops.', summary: 'During the residency, ETHGlobal hackathon sponsor tracks host workshops so developers learn to integrate sponsor products into the fix.', plan: ['Hands-on workshops from ETHGlobal sponsor teams.', 'Map sponsor SDKs directly onto city problem tracks.', 'Office hours with protocol engineers on-site.'] },
+    { n: 'Phase 4', label: 'Build', img: 'test', title: 'Build the Ethereum core.', summary: 'Focused Web3 engineering. Teams deploy contracts, wire sponsor protocols, and build real onchain flows.', plan: ['Deploy smart contracts and test onchain interactions.', 'Integrate sponsor products and Ethereum tooling.', 'Cross-squad sync to unblock integrations.'] },
+    { n: 'Phase 5', label: 'Validate', img: 'translate', title: 'Test with local stakeholders.', summary: 'Builders validate the live Web3 solution alongside local partners to ensure it solves the real bottleneck.', plan: ['Walk local partners through live onchain workflows.', 'Refine wallet flows, clarity, and reliability.', 'Adjust scope based on real feedback.'] },
+    { n: 'Phase 6', label: 'Harden', img: 'handover', title: 'Security checks & polish.', summary: 'Teams harden smart contracts, verify sponsor track integrations, and publish open-source code.', plan: ['Audit contract permissions and edge cases.', 'Document Ethereum and sponsor integrations.', 'Prepare live demos for Plyavi and partners.'] },
+    { n: 'Phase 7', label: 'Represent', img: 'demo', title: 'Represent Plyavi & sponsors.', summary: 'Fellows represent Plyavi alongside our sponsors and partners—demonstrating Web3 solutions built for the host city.', plan: ['Final demo polish with sponsor mentors.', 'Present working Ethereum solutions to local allies.', 'Prepare submissions for hackathon judging.'] },
+    { n: 'Phase 8', label: 'Hackathon', img: 'showcase', title: 'Push into the hackathons.', summary: 'Squads carry residency builds and sponsor integrations directly into ETHGlobal and conference hackathons.', plan: ['Enter ETHGlobal & event hackathons with live Web3 builds.', 'Present sponsor-integrated solutions to judges.', 'Coordinate next steps with partners and sponsors.'] }
   ];
 
   const TRACKS = [
@@ -31,48 +31,48 @@
       id: 'flood-relief', photo: 'flood', cat: 'climate', catLabel: 'Climate', title: 'Flood relief',
       problem: 'Flood aid takes weeks to reach families.',
       fix: 'Aid pays out automatically when river sensors pass a danger level.',
-      ships: 'A relief fund linked to public weather data, with claim links families can use at local shops.',
-      why: 'Payment rules are public and run on their own, so nobody can delay or skim the money.',
+      ships: 'An L2 parametric relief vault integrated with sponsor oracle and wallet tooling, pushed into event hackathons.',
+      why: 'Smart contracts run transparently on Ethereum so funds unlock automatically when oracle thresholds trigger.',
       roles: ['Smart-contract developer', 'Data developer', 'Mobile designer', 'Local relief group']
     },
     {
       id: 'vendor-pay', photo: 'vendor', cat: 'money', catLabel: 'Money', title: 'Street-vendor payments',
       problem: 'Small shops lose 2.5–5% of every sale to card fees.',
       fix: 'A QR code that takes instant digital payments for almost nothing.',
-      ships: 'A phone till with local-currency prices, instant settlement and a list of trusted cash-out points.',
-      why: 'Sponsored transfers and passkey wallets mean no fees, no seed phrases and no volatile tokens.',
+      ships: 'An L2 stablecoin point-of-sale powered by passkey smart wallets and sponsor paymasters.',
+      why: 'Ethereum L2 settlement and sponsored gas eliminate card fees while keeping custody onchain.',
       roles: ['Wallet developer', 'Front-end developer', 'Local cash-out partner', 'Field tester']
     },
     {
       id: 'city-budget', photo: 'voting', cat: 'voting', catLabel: 'Voting', title: 'Neighbourhood budgets',
       problem: 'People do not trust city budget votes, so many do not vote.',
       fix: 'Residents vote privately, and anyone can check the count.',
-      ships: 'A ballot app with anonymous resident codes and a public tally.',
-      why: 'Privacy proofs confirm a voter lives in the district without revealing who they are or how they voted.',
+      ships: 'A zero-knowledge onchain ballot dApp integrated with Ethereum identity and privacy sponsor protocols.',
+      why: 'ZK proofs confirm district eligibility on Ethereum without revealing who voted or how.',
       roles: ['Privacy engineer', 'Researcher', 'Back-end developer', 'City partner']
     },
     {
       id: 'repair-tracker', photo: 'repair', cat: 'works', catLabel: 'Public works', title: 'Road and school repairs',
       problem: 'Nobody can easily check if paid-for repairs were done.',
       fix: 'Neighbours post dated photos of each job, on a record nobody can edit.',
-      ships: 'A map linking public contracts to residents’ photo check-ins.',
-      why: 'Signed, time-stamped records cannot be changed or quietly deleted later.',
+      ships: 'An Ethereum attestation explorer linking municipal milestones to signed citizen proofs.',
+      why: 'Onchain attestations and decentralized timestamps prevent silent alteration of public work records.',
       roles: ['Developer', 'Mapping developer', 'Local journalist', 'Civic group']
     },
     {
       id: 'savings-circles', photo: 'savings', cat: 'money', catLabel: 'Money', title: 'Savings circles',
       problem: 'Group savings run on paper and chat. Records get lost.',
       fix: 'A shared record with clear turns, and payouts that need group approval.',
-      ships: 'A simple app for group treasurers, with reminders and a history members can keep.',
-      why: 'Several members must approve each payout, so no single person can run off with the money.',
+      ships: 'A Safe multisig group treasury dApp with onchain contribution proofs and social recovery.',
+      why: 'Onchain multisig rules enforce group approvals while creating portable Web3 reputation.',
       roles: ['Wallet developer', 'Mobile developer', 'Community organiser', 'Designer']
     },
     {
       id: 'air-water', photo: 'air', cat: 'climate', catLabel: 'Climate', title: 'Air and water sensors',
       problem: 'Pollution data can be quietly changed or deleted.',
       fix: 'Cheap sensors sign each reading and publish it where it cannot be edited.',
-      ships: 'Open firmware for low-cost sensors, plus a public dashboard and alerts.',
-      why: 'Readings signed on the device hold up when journalists and health groups use them.',
+      ships: 'A DePIN sensor pipeline anchoring signed air and water readings on Ethereum L2s.',
+      why: 'Cryptographic signatures verified onchain make environmental data tamper-evident for public accountability.',
       roles: ['Firmware engineer', 'Data developer', 'Front-end developer', 'Environmental group']
     }
   ];
@@ -80,7 +80,7 @@
   const ROLE_COPY = {
     fellow: { kicker: 'Plyavi · Builder', title: 'Apply as a builder', submit: 'Send application', done: 'Thank you. Your application is in.', doneText: 'We reply when your city opens.' },
     partner: { kicker: 'Plyavi · Local group', title: 'Bring a problem', submit: 'Send to the team', done: 'Thank you. We have your problem.', doneText: 'Someone from the team will reply to talk it through.' },
-    sponsor: { kicker: 'Plyavi · Partners', title: 'Partner with Plyavi', submit: 'Send', done: 'Thank you. We will be in touch.', doneText: 'Expect a reply with the deck and options for your budget.' }
+    sponsor: { kicker: 'Plyavi · Partners', title: 'Request private sponsor deck', submit: 'Request sponsor deck', done: 'Thank you. We will be in touch.', doneText: 'We will review your request and share our private Sponsor Deck directly with you.' }
   };
 
   const ALT = {
@@ -179,7 +179,7 @@
   let activeDay = 0;
   tabsEl.innerHTML = DAYS.map((d, i) => (
     '<button class="daytab" type="button" role="tab" id="daytab-' + i + '" aria-controls="dayPanel" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-i="' + i + '">' +
-      '<span class="daytab__n">' + d.n.replace('Day ', '') + '</span><span class="daytab__l">' + d.label + '</span>' +
+      '<span class="daytab__n">0' + (i + 1) + '</span><span class="daytab__l">' + d.label + '</span>' +
     '</button>'
   )).join('');
   const dayTabs = $$('.daytab', tabsEl);
@@ -285,7 +285,7 @@
       '<figure class="brief__img"><picture><source type="image/webp" srcset="assets/photos/' + t.photo + '-1200.webp" /><img src="assets/photos/' + t.photo + '-1200.jpg" width="1200" height="750" alt="" decoding="async" /></picture></figure>' +
       '<div class="brief__block brief__block--problem"><h3>Problem</h3><p>' + t.problem + '</p></div>' +
       '<div class="brief__block brief__block--fix"><h3>Fix</h3><p>' + t.fix + '</p></div>' +
-      '<div class="brief__block"><h3>Ships in 7 days</h3><p>' + t.ships + '</p></div>' +
+      '<div class="brief__block"><h3>Residency &amp; hackathon output</h3><p>' + t.ships + '</p></div>' +
       '<div class="brief__block"><h3>Why this works</h3><p>' + t.why + '</p></div>' +
       '<div class="brief__block"><h3>People needed</h3><ul class="brief__roles">' + t.roles.map((r) => '<li>' + r + '</li>').join('') + '</ul></div>';
     openDialog(trackDialog, btn);
@@ -427,7 +427,7 @@
   function summarise(data) {
     const labels = {
       role: 'Applying as', name: 'Name', email: 'Email', organisation: 'Organisation', city: 'City', skill: 'Main skill',
-      circuit: 'Circuit', link: 'Link', motivation: 'Motivation', problem: 'Problem', interest: 'Interest', notes: 'Notes', commit: 'Can attend all seven days'
+      circuit: 'Circuit', link: 'Link', motivation: 'Motivation', problem: 'Problem', interest: 'Interest', notes: 'Notes', commit: 'Can arrive early & push into hackathons'
     };
     const roleName = { fellow: 'Builder', partner: 'Local group', sponsor: 'Sponsor' };
     return Object.keys(data).filter((k) => data[k] !== '' && data[k] !== undefined).map((k) => {
