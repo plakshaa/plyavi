@@ -1,695 +1,647 @@
-/* ==========================================================================
-   PLYAVI RESIDENCY — Interactive UI Controller (ETHGlobal Flow)
-   ========================================================================== */
-
+/* Plyavi Residency */
 (function () {
   'use strict';
 
-  /* ------------------------------------------------------------------------
-     1. Data: Week -1 Sprint Days
-     ------------------------------------------------------------------------ */
-  const SPRINT_DAYS = {
-    '-07': {
-      code: 'DAY -07 // LISTEN',
-      milestone: 'GOAL: SHARED PLAN',
-      title: 'Arrive Early & Walk the Neighborhood',
-      summary:
-        'Seven days before the conference opens, local nonprofits and residents host city walks so builders understand real daily constraints before writing a single line of code.',
-      morning: 'Neighborhood visits and conversations with local partners.',
-      afternoon: 'Form small squads mixing local experts and engineers.',
-      evening: 'Group dinner and agree on a realistic 7-day build goal.'
-    },
-    '-06': {
-      code: 'DAY -06 // DESIGN',
-      milestone: 'GOAL: SIMPLE USER FLOW',
-      title: 'Keep It Simple for Everyday Phones',
-      summary:
-        'Teams design around real constraints—older phones, patchy internet, and local languages—hiding complicated crypto steps behind familiar buttons and QR codes.',
-      morning: 'Sketch phone screens with local partners and check legal/safety rules.',
-      afternoon: 'Decide which parts actually need public digital proof.',
-      evening: 'Team review: remove any confusing tech jargon.'
-    },
-    '-05': {
-      code: 'DAY -05 // BUILD',
-      milestone: 'GOAL: WORKING PROTOTYPE',
-      title: 'Build the Core App & Public Ledger',
-      summary:
-        'Focused coding day. Builders connect simple web screens with automatic digital payouts, private voting tools, or tamper-proof public logs.',
-      morning: 'Build core backend rules and automatic safety checks.',
-      afternoon: 'Connect mobile screens, local currencies, and offline support.',
-      evening: 'Quick team sync to solve blockers together.'
-    },
-    '-04': {
-      code: 'DAY -04 // FIELD TEST',
-      milestone: 'GOAL: REAL FEEDBACK',
-      title: 'Test Outside With Local People',
-      summary:
-        'Halfway through the week, teams leave the workspace and test prototypes directly with local vendors, organizers, and neighbors on their own phones.',
-      morning: 'Hands-on testing sessions with local translators.',
-      afternoon: 'Fix confusing wording, slow screens, and real-world bugs.',
-      evening: 'Adjust the plan based on what users actually struggled with.'
-    },
-    '-03': {
-      code: 'DAY -03 // POLISH',
-      milestone: 'GOAL: LOCAL LANGUAGE READY',
-      title: 'Translate & Make It Reliable',
-      summary:
-        'Teams finish translating screens into local languages, add backup options for slow connections, and double-check that funds and votes stay safe.',
-      morning: 'Translate all menus and test on budget Android phones.',
-      afternoon: 'Security checks and dry runs with local partner teams.',
-      evening: 'Freeze new features so the app stays rock-solid.'
-    },
-    '-02': {
-      code: 'DAY -02 // HANDOFF',
-      milestone: 'GOAL: OPEN-SOURCE GUIDES',
-      title: 'Hand Over Code & Train Local Teams',
-      summary:
-        'A tool only lasts if locals can run it themselves. Teams publish clear open-source code, write plain-English guides, and train local maintainers.',
-      morning: 'Publish free open-source repository and setup checklist.',
-      afternoon: 'Walk local partners through running and updating the tool.',
-      evening: 'Prepare short grant applications for long-term support.'
-    },
-    '-01': {
-      code: 'DAY -01 // CITY DEMO',
-      milestone: 'GOAL: COMMUNITY SIGN-OFF',
-      title: 'Show It to the Host City First',
-      summary:
-        'Before conference visitors arrive, we host a relaxed demo evening for local residents, nonprofits, and city journalists who helped shape the work.',
-      morning: 'Final polish and printable bilingual quick-start sheets.',
-      afternoon: 'Practice explaining the app clearly with zero buzzwords.',
-      evening: 'Host-city community demo and celebration dinner.'
-    },
-    '00': {
-      code: 'DAY 00 // LAUNCH',
-      milestone: 'GOAL: GLOBAL SHOWCASE',
-      title: 'Conference Week Public Showcase',
-      summary:
-        'When Devcon or ETHGlobal begins, Plyavi opens a live showcase connecting the shipped local tools with global mentors, security reviewers, and public-goods grants.',
-      morning: 'Main conference opens; squads share live local results.',
-      afternoon: 'Match local projects with grant programs and long-term backers.',
-      evening: 'Stay connected with host-country partners as pilots grow.'
-    }
+  /*
+   * Site settings. Fill these in before launch.
+   * formEndpoint: any service that accepts a JSON POST (Formspree, Getform, a serverless function).
+   * contactEmail: used for the email fallback when no endpoint is set.
+   * nextCity: switches the hero chip to a live countdown, e.g.
+   *   { name: 'Mumbai', event: 'Devcon', dayZero: '2027-11-03T09:00:00+05:30' }
+   */
+  const CONFIG = {
+    formEndpoint: '',
+    contactEmail: '',
+    nextCity: null
   };
 
-  /* ------------------------------------------------------------------------
-     2. Data: Conference Circuits
-     ------------------------------------------------------------------------ */
-  const CIRCUITS = {
-    devcon: {
-      coord: 'FEATURED CIRCUIT // DEVCON WEEK -1',
-      name: 'Plyavi × Devcon Host-Nation Week -1',
-      desc: "Anchored one week prior to the Ethereum Foundation's Devcon, this flagship 25-person residency brings protocol architects and local civic technologists together to address high-impact national bottlenecks—from inflation-resilient community savings to transparent disaster-relief disbursement.",
-      window: 'T-07 to T-01 before Devcon Day 1',
-      cohort: '15 Global Fellows + 10 Local Builders & NGOs',
-      issues: 'Inflation hedging, informal merchant rails, climate aid',
-      constraints: 'Sub-cent L2 fees, local fiat ramps, offline/SMS fallback',
-      tags: ['Account Abstraction', 'ZK Attestations', 'Local Stablecoin Rails', 'Open Civic APIs'],
-      selectValue: 'Devcon Week -1'
+  const DAYS = [
+    { n: 'Day 7', label: 'Listen', img: 'listen', title: 'Walk the neighbourhood.', summary: 'Local groups show us the problem where it happens, before anyone writes code.', plan: ['Street visits with local groups.', 'Form small teams: locals plus builders.', 'Dinner. Agree one goal for the week.'] },
+    { n: 'Day 6', label: 'Design', video: 'workshop', title: 'Sketch it for cheap phones.', summary: 'Old phones, weak internet, local languages. The design starts there.', plan: ['Sketch screens with the local group.', 'Decide what really needs a public record.', 'Cut every confusing word.'] },
+    { n: 'Day 5', label: 'Build', video: 'coding', title: 'Build the core.', summary: 'A full build day. Payments, voting or public records: whatever the problem needs.', plan: ['Build the main logic and safety checks.', 'Connect screens, local currency, offline mode.', 'Quick check-in to unblock each other.'] },
+    { n: 'Day 4', label: 'Test', img: 'test', title: 'Test it on the street.', summary: 'Real people try it on their own phones. We watch, and fix what confuses them.', plan: ['Testing sessions with translators.', 'Fix confusing words and slow screens.', 'Change the plan based on what we saw.'] },
+    { n: 'Day 3', label: 'Translate', img: 'translate', title: 'Make it local and reliable.', summary: 'Every screen in the local language. Money and votes checked twice.', plan: ['Translate and test on budget phones.', 'Security checks with the local group.', 'No new features from here.'] },
+    { n: 'Day 2', label: 'Hand over', img: 'handover', title: 'Train the people who will run it.', summary: 'Code goes public with a plain guide. Locals learn to run and update it.', plan: ['Publish the code and a setup checklist.', 'Train the local group to run it.', 'Draft grant applications for later.'] },
+    { n: 'Day 1', label: 'City demo', img: 'demo', title: 'Show the city first.', summary: 'Before conference visitors arrive, the neighbours who helped see it first.', plan: ['Final polish and printed quick-start sheets.', 'Practise explaining it simply.', 'Demo night with the neighbourhood.'] },
+    { n: 'Day 0', label: 'Showcase', img: 'showcase', title: 'The conference opens.', summary: 'Finished tools meet funders, reviewers and mentors who can take them further.', plan: ['Teams show what they built.', 'Meet grant programmes and backers.', 'Stay in touch as pilots grow.'] }
+  ];
+
+  const TRACKS = [
+    {
+      id: 'flood-relief', photo: 'flood', cat: 'climate', catLabel: 'Climate', title: 'Flood relief',
+      problem: 'Flood aid takes weeks to reach families.',
+      fix: 'Aid pays out automatically when river sensors pass a danger level.',
+      ships: 'A relief fund linked to public weather data, with claim links families can use at local shops.',
+      why: 'Payment rules are public and run on their own, so nobody can delay or skim the money.',
+      roles: ['Smart-contract developer', 'Data developer', 'Mobile designer', 'Local relief group']
     },
-    ethglobal: {
-      coord: 'CIRCUIT 02 // ETHGLOBAL PRE-SPRINT',
-      name: 'ETHGlobal Flagship Week -1',
-      desc: 'Before ETHGlobal hackathons kick off on Friday night, Plyavi convenes a focused 7-day residency in hubs like Bangkok, Brussels, Taipei, Buenos Aires, or San Francisco—turning local civic briefs into open-source SDKs and community pilots.',
-      window: '7 days leading up to ETHGlobal Friday Kickoff',
-      cohort: '16 Builders + Local University & Civic Partners',
-      issues: 'Open city data, youth onboarding, cross-border worker payouts',
-      constraints: 'Rapid modular SDKs, bilingual docs, gasless onboarding',
-      tags: ['Passkey Wallets', 'Attestation Schemas', 'Gasless Relayers', 'Public APIs'],
-      selectValue: 'ETHGlobal Flagship Week -1'
+    {
+      id: 'vendor-pay', photo: 'vendor', cat: 'money', catLabel: 'Money', title: 'Street-vendor payments',
+      problem: 'Small shops lose 2.5–5% of every sale to card fees.',
+      fix: 'A QR code that takes instant digital payments for almost nothing.',
+      ships: 'A phone till with local-currency prices, instant settlement and a list of trusted cash-out points.',
+      why: 'Sponsored transfers and passkey wallets mean no fees, no seed phrases and no volatile tokens.',
+      roles: ['Wallet developer', 'Front-end developer', 'Local cash-out partner', 'Field tester']
     },
-    ethcc: {
-      coord: 'CIRCUIT 03 // EUROPEAN CIVIC',
-      name: 'EthCC & EU Municipal Commons',
-      desc: 'Timed a week before EthCC and European Ethereum summits, this residency partners with civic labs, energy co-ops, and municipal transparency groups to prototype privacy-preserving governance and verifiable public procurement.',
-      window: 'T-07 to T-01 before EthCC Opening Day',
-      cohort: '18 Fellows + European Civic Researchers',
-      issues: 'Citizen assemblies, participatory budgeting, local energy co-ops',
-      constraints: 'GDPR-aligned zero-knowledge proofs, eIDAS-friendly UX, audit trails',
-      tags: ['ZK-ID / Semaphore', 'MACI Voting', 'GDPR Privacy', 'Cooperative Treasuries'],
-      selectValue: 'EthCC / European Civic'
+    {
+      id: 'city-budget', photo: 'voting', cat: 'voting', catLabel: 'Voting', title: 'Neighbourhood budgets',
+      problem: 'People do not trust city budget votes, so many do not vote.',
+      fix: 'Residents vote privately, and anyone can check the count.',
+      ships: 'A ballot app with anonymous resident codes and a public tally.',
+      why: 'Privacy proofs confirm a voter lives in the district without revealing who they are or how they voted.',
+      roles: ['Privacy engineer', 'Researcher', 'Back-end developer', 'City partner']
     },
-    regional: {
-      coord: 'CIRCUIT 04 // REGIONAL ETHCONFS',
-      name: 'ETHKenya · ETHIndia · ETHLatam Week -1',
-      desc: 'Designed around regional ETH conferences where mobile-first adoption meets urgent real-economy needs. Over 60% of seats come from local builder communities solving neighborhood credit, provenance, and civic verification.',
-      window: '7 days prior to Regional ETHConf Opening',
-      cohort: '20+ Builders (60%+ Regional & Local Fellows)',
-      issues: 'Digital ROSCAs, smallholder supply-chain proofs, public clinic records',
-      constraints: 'USSD/SMS compatibility, low-RAM Android PWAs, mobile-money bridges',
-      tags: ['Mobile-First PWA', 'Safe Multisig', 'SMS / USSD Bridge', 'Micro-Attestations'],
-      selectValue: 'Regional (ETHKenya / ETHIndia / ETHLatam)'
+    {
+      id: 'repair-tracker', photo: 'repair', cat: 'works', catLabel: 'Public works', title: 'Road and school repairs',
+      problem: 'Nobody can easily check if paid-for repairs were done.',
+      fix: 'Neighbours post dated photos of each job, on a record nobody can edit.',
+      ships: 'A map linking public contracts to residents’ photo check-ins.',
+      why: 'Signed, time-stamped records cannot be changed or quietly deleted later.',
+      roles: ['Developer', 'Mapping developer', 'Local journalist', 'Civic group']
+    },
+    {
+      id: 'savings-circles', photo: 'savings', cat: 'money', catLabel: 'Money', title: 'Savings circles',
+      problem: 'Group savings run on paper and chat. Records get lost.',
+      fix: 'A shared record with clear turns, and payouts that need group approval.',
+      ships: 'A simple app for group treasurers, with reminders and a history members can keep.',
+      why: 'Several members must approve each payout, so no single person can run off with the money.',
+      roles: ['Wallet developer', 'Mobile developer', 'Community organiser', 'Designer']
+    },
+    {
+      id: 'air-water', photo: 'air', cat: 'climate', catLabel: 'Climate', title: 'Air and water sensors',
+      problem: 'Pollution data can be quietly changed or deleted.',
+      fix: 'Cheap sensors sign each reading and publish it where it cannot be edited.',
+      ships: 'Open firmware for low-cost sensors, plus a public dashboard and alerts.',
+      why: 'Readings signed on the device hold up when journalists and health groups use them.',
+      roles: ['Firmware engineer', 'Data developer', 'Front-end developer', 'Environmental group']
     }
+  ];
+
+  const ROLE_COPY = {
+    fellow: { kicker: 'Plyavi · Builder', title: 'Apply as a builder', submit: 'Send application', done: 'Thank you. Your application is in.', doneText: 'We reply when your city opens.' },
+    partner: { kicker: 'Plyavi · Local group', title: 'Bring a problem', submit: 'Send to the team', done: 'Thank you. We have your problem.', doneText: 'Someone from the team will reply to talk it through.' },
+    sponsor: { kicker: 'Plyavi · Partners', title: 'Partner with Plyavi', submit: 'Send', done: 'Thank you. We will be in touch.', doneText: 'Expect a reply with the deck and options for your budget.' }
   };
 
-  /* ------------------------------------------------------------------------
-     3. Data: Problem Track Briefs
-     ------------------------------------------------------------------------ */
-  const TRACK_BRIEFS = {
-    'flood-aid': {
-      code: 'TRK-01 // CLIMATE & RELIEF',
-      title: 'Parametric Flood & Disaster Mutual Aid',
-      problem:
-        'During seasonal monsoon or coastal flooding, emergency relief funds often take weeks to clear multi-layer intermediaries—while affected households need immediate cash for clean water, shelter, and medicine within hours.',
-      why:
-        'Smart-contract escrow paired with verifiable rainfall/river-gauge oracles enables transparent, automatic disbursements without gatekeeping, while privacy-preserving claim vouchers protect recipient dignity.',
-      mvp:
-        'An L2 parametric relief vault connected to open weather/sensor feeds, plus a mobile claim link redeemable through local merchant vouchers or mobile-money agents.',
-      roles: ['Solidity / Escrow Engineer', 'Oracle & Data Dev', 'Mobile PWA Designer', 'Local Relief NGO Lead']
-    },
-    'merchant-rails': {
-      code: 'TRK-02 // FINANCIAL INCLUSION',
-      title: 'Zero-Fee Local QR-to-Stablecoin Settlement',
-      problem:
-        'Small neighborhood vendors and worker cooperatives lose 2.5–5% of thin margins to payment processors or face unstable local currency swings while waiting days for settlement.',
-      why:
-        'Gas-sponsored L2 transfers and passkey smart wallets let merchants accept instant digital settlement at near-zero fees without memorizing seed phrases or holding volatile tokens.',
-      mvp:
-        'A progressive web POS generating local-currency QR invoices, gasless paymaster settlement, and an integrated directory of vetted local liquidity off-ramps.',
-      roles: ['Account Abstraction Dev', 'Frontend / QR UX', 'Local Liquidity Partner', 'Field Tester']
-    },
-    'participatory-budget': {
-      code: 'TRK-03 // CIVIC GOVERNANCE',
-      title: 'Private Participatory City Budgeting',
-      problem:
-        'Municipal participatory budgeting portals frequently suffer from low trust, ballot coercion, or opaque tallying—discouraging marginalized neighborhoods from voting on local public works.',
-      why:
-        'Zero-knowledge residency attestations and collusion-resistant voting (e.g., MACI-style encrypted ballots) let residents prove neighborhood eligibility and verify final tallies without exposing how individuals voted.',
-      mvp:
-        'A lightweight citizen ballot app with anonymous residency claim codes, encrypted quadratic voting on L2, and a public verifiable tally dashboard.',
-      roles: ['ZK / Semaphore Engineer', 'Civic UX Researcher', 'Backend API Dev', 'Municipal Partner']
-    },
-    'tender-watch': {
-      code: 'TRK-04 // INFRASTRUCTURE',
-      title: 'Public Procurement & Milestone Watch',
-      problem:
-        'Citizens rarely have an accessible way to track whether funded street repairs, school renovations, or water lines actually hit promised milestones—while whistleblowers fear tampering or deletion of public records.',
-      why:
-        'Immutable attestation schemas (EAS) and timestamped IPFS evidence logs create tamper-evident records of contractor milestones verified jointly by engineers and local residents.',
-      mvp:
-        'A neighborhood map linking public infrastructure tenders to geo-tagged citizen photo attestations and milestone-gated public-grant tracking.',
-      roles: ['Attestation / Graph Dev', 'Mapping / Frontend Engineer', 'Investigative Journalist', 'Civic Lab']
-    },
-    'rosca-circles': {
-      code: 'TRK-05 // FINANCIAL INCLUSION',
-      title: 'Digital ROSCA & Community Credit Circles',
-      problem:
-        'Millions rely on rotating savings and credit associations (Chamas, Tandas, Chit Funds) managed on paper or chat threads, making record-keeping fragile and leaving members with no portable credit proof.',
-      why:
-        'Lightweight multisig treasuries and verifiable contribution attestations preserve the social trust of community circles while automating payout queues and creating portable reputation.',
-      mvp:
-        'A low-bandwidth PWA for group treasurers with 2-of-3 social recovery, automated round reminders, and exportable verifiable contribution history.',
-      roles: ['Safe / Smart Wallet Dev', 'Mobile / Offline PWA Dev', 'Community Organizer', 'Product Designer']
-    },
-    'air-water-depin': {
-      code: 'TRK-06 // CLIMATE & RELIEF',
-      title: 'Citizen Air & Water Quality Attestation',
-      problem:
-        'Communities living near industrial zones or congested corridors often lack trusted, tamper-proof environmental monitoring records when advocating for remediation or public health action.',
-      why:
-        'Hardware-signed sensor payloads anchored via cryptographic digests prevent silent retroactive alteration of pollution logs, giving local journalists and health advocates credible public datasets.',
-      mvp:
-        'An open firmware bridge signing commodity air/water sensor readings, paired with a public neighborhood dashboard and alert feed.',
-      roles: ['IoT / Firmware Engineer', 'Data Pipeline Dev', 'Frontend Visualization', 'Environmental NGO']
-    }
+  const ALT = {
+    listen: 'Residents gathered on a neighbourhood street.',
+    test: 'A woman trying an app on her phone.',
+    translate: 'A hand holding a smartphone.',
+    handover: 'A small group around a table, learning together.',
+    demo: 'A speaker presenting to a local audience.',
+    showcase: 'A speaker on stage in front of a large audience.',
+    workshop: 'A team sketching ideas on sticky notes.',
+    coding: 'Two developers working together at a screen.'
   };
 
-  /* ------------------------------------------------------------------------
-     4. Theme Switcher (Dark ETHGlobal Mode <-> Light Alabaster Mode)
-     ------------------------------------------------------------------------ */
-  const rootEl = document.documentElement;
-  const themeToggle = document.getElementById('themeToggle');
-  const themeLabel = document.getElementById('themeLabel');
-  const mobileThemeToggle = document.getElementById('mobileThemeToggle');
+  const $ = (sel, ctx) => (ctx || document).querySelector(sel);
+  const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const root = document.documentElement;
 
-  function syncThemeUI(theme) {
-    const isLight = theme === 'light';
-    if (themeLabel) {
-      themeLabel.textContent = isLight ? 'DARK' : 'LIGHT';
-    }
-    if (themeToggle) {
-      themeToggle.setAttribute(
-        'aria-label',
-        isLight ? 'Switch to dark mode' : 'Switch to light mode'
-      );
-    }
-    if (mobileThemeToggle) {
-      mobileThemeToggle.textContent = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode';
-    }
-  }
-
-  function applyTheme(theme) {
-    rootEl.setAttribute('data-theme', theme);
-    try {
-      localStorage.setItem('plyavi-theme', theme);
-    } catch {
-      /* Ignore storage restrictions */
-    }
-    syncThemeUI(theme);
-  }
-
-  syncThemeUI(rootEl.getAttribute('data-theme') || 'dark');
-
-  [themeToggle, mobileThemeToggle].forEach((btn) => {
-    if (!btn) return;
-    btn.addEventListener('click', () => {
-      const current = rootEl.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      applyTheme(current === 'light' ? 'dark' : 'light');
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     5. Shared Modal Helpers
-     ------------------------------------------------------------------------ */
-  function openModalElement(modalEl) {
-    if (!modalEl) return;
-    modalEl.removeAttribute('hidden');
-    document.body.classList.add('modal-open');
-  }
-
-  function closeModalElement(modalEl) {
-    if (!modalEl) return;
-    modalEl.setAttribute('hidden', '');
-    if (!document.querySelector('.modal-backdrop:not([hidden])')) {
-      document.body.classList.remove('modal-open');
-    }
-  }
-
-  /* ------------------------------------------------------------------------
-     5. Mobile Navigation Drawer
-     ------------------------------------------------------------------------ */
-  const menuToggle = document.getElementById('menuToggle');
-  const mobileDrawer = document.getElementById('mobileDrawer');
-
-  if (menuToggle && mobileDrawer) {
-    menuToggle.addEventListener('click', () => {
-      const isHidden = mobileDrawer.hasAttribute('hidden');
-      if (isHidden) {
-        mobileDrawer.removeAttribute('hidden');
-        menuToggle.setAttribute('aria-expanded', 'true');
-      } else {
-        mobileDrawer.setAttribute('hidden', '');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      }
-    });
-
-    mobileDrawer.querySelectorAll('a, button').forEach((el) => {
-      el.addEventListener('click', () => {
-        mobileDrawer.setAttribute('hidden', '');
-        menuToggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     6. Residencies Circuit Filter & Detail Modal
-     ------------------------------------------------------------------------ */
-  const circuitFilterBtns = document.querySelectorAll('[data-circuit-filter]');
-  const residencyCards = document.querySelectorAll('[data-circuit-group]');
-
-  circuitFilterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.circuitFilter;
-      circuitFilterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      residencyCards.forEach((card) => {
-        const groups = (card.dataset.circuitGroup || '').split(/\s+/);
-        if (target === 'all' || groups.includes(target)) {
-          card.removeAttribute('hidden');
-        } else {
-          card.setAttribute('hidden', '');
-        }
-      });
-    });
-  });
-
-  const circuitModal = document.getElementById('circuitModal');
-  const circuitModalCoord = document.getElementById('circuitModalCoord');
-  const circuitModalTitle = document.getElementById('circuitModalTitle');
-  const circuitModalDesc = document.getElementById('circuitModalDesc');
-  const circuitModalWindow = document.getElementById('circuitModalWindow');
-  const circuitModalCohort = document.getElementById('circuitModalCohort');
-  const circuitModalIssues = document.getElementById('circuitModalIssues');
-  const circuitModalConstraints = document.getElementById('circuitModalConstraints');
-  const circuitModalTags = document.getElementById('circuitModalTags');
-  const applyFromCircuitBtn = document.getElementById('applyFromCircuitBtn');
-
-  let selectedCircuitValue = CIRCUITS.devcon.selectValue;
-
-  document.querySelectorAll('.inspect-circuit-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const id = btn.dataset.circuitId;
-      const data = CIRCUITS[id];
-      if (!data) return;
-
-      selectedCircuitValue = data.selectValue;
-      circuitModalCoord.textContent = data.coord;
-      circuitModalTitle.textContent = data.name;
-      circuitModalDesc.textContent = data.desc;
-      circuitModalWindow.textContent = data.window;
-      circuitModalCohort.textContent = data.cohort;
-      circuitModalIssues.textContent = data.issues;
-      circuitModalConstraints.textContent = data.constraints;
-
-      circuitModalTags.innerHTML = '';
-      data.tags.forEach((tag) => {
-        const span = document.createElement('span');
-        span.textContent = tag;
-        circuitModalTags.appendChild(span);
-      });
-
-      openModalElement(circuitModal);
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     7. Problem Tracks Filter & Brief Modal
-     ------------------------------------------------------------------------ */
-  const trackFilterBtns = document.querySelectorAll('[data-track-filter]');
-  const trackCards = document.querySelectorAll('[data-track-category]');
-
-  trackFilterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const category = btn.dataset.trackFilter;
-      trackFilterBtns.forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      trackCards.forEach((card) => {
-        if (category === 'all' || card.dataset.trackCategory === category) {
-          card.removeAttribute('hidden');
-        } else {
-          card.setAttribute('hidden', '');
-        }
-      });
-    });
-  });
-
-  const trackModal = document.getElementById('trackModal');
-  const trackModalCode = document.getElementById('trackModalCode');
-  const trackModalTitle = document.getElementById('trackModalTitle');
-  const trackModalProblem = document.getElementById('trackModalProblem');
-  const trackModalWhy = document.getElementById('trackModalWhy');
-  const trackModalMvp = document.getElementById('trackModalMvp');
-  const trackModalRoles = document.getElementById('trackModalRoles');
-  const applyToTrackBtn = document.getElementById('applyToTrackBtn');
-
-  let currentTrackTitle = '';
-
-  document.querySelectorAll('.inspect-track-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const brief = TRACK_BRIEFS[btn.dataset.trackId];
-      if (!brief) return;
-
-      currentTrackTitle = brief.title;
-      trackModalCode.textContent = brief.code;
-      trackModalTitle.textContent = brief.title;
-      trackModalProblem.textContent = brief.problem;
-      trackModalWhy.textContent = brief.why;
-      trackModalMvp.textContent = brief.mvp;
-
-      trackModalRoles.innerHTML = '';
-      brief.roles.forEach((role) => {
-        const span = document.createElement('span');
-        span.textContent = role;
-        trackModalRoles.appendChild(span);
-      });
-
-      openModalElement(trackModal);
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     8. Week -1 Schedule Switcher
-     ------------------------------------------------------------------------ */
-  const dayTabs = document.querySelectorAll('.day-tab');
-  const sprintDayCode = document.getElementById('sprintDayCode');
-  const sprintMilestone = document.getElementById('sprintMilestone');
-  const sprintTitle = document.getElementById('sprintTitle');
-  const sprintSummary = document.getElementById('sprintSummary');
-  const sprintMorning = document.getElementById('sprintMorning');
-  const sprintAfternoon = document.getElementById('sprintAfternoon');
-  const sprintEvening = document.getElementById('sprintEvening');
-
-  dayTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const data = SPRINT_DAYS[tab.dataset.day];
-      if (!data) return;
-
-      dayTabs.forEach((t) => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-
-      sprintDayCode.textContent = data.code;
-      sprintMilestone.textContent = data.milestone;
-      sprintTitle.textContent = data.title;
-      sprintSummary.textContent = data.summary;
-      sprintMorning.textContent = data.morning;
-      sprintAfternoon.textContent = data.afternoon;
-      sprintEvening.textContent = data.evening;
-    });
-  });
-
-  /* ------------------------------------------------------------------------
-     9. Multi-Role Application Modal
-     ------------------------------------------------------------------------ */
-  const applyModal = document.getElementById('applyModal');
-  const applyModalTitle = document.getElementById('applyModalTitle');
-  const modalTabs = document.querySelectorAll('.modal-tab');
-  const formPanes = document.querySelectorAll('.form-pane');
-  const applicationForm = document.getElementById('applicationForm');
-  const formError = document.getElementById('formError');
-  const receiptPane = document.getElementById('receiptPane');
-  const receiptPreview = document.getElementById('receiptPreview');
-  const resetApplicationBtn = document.getElementById('resetApplicationBtn');
-  const copyReceiptBtn = document.getElementById('copyReceiptBtn');
-
-  let activeRoleTab = 'builder';
-
-  const TAB_TITLES = {
-    builder: 'Apply as Week -1 Fellow',
-    partner: 'Propose a Host-Country Issue',
-    sponsor: 'Partner as Ecosystem Steward'
-  };
-
-  function setActiveRoleTab(role) {
-    activeRoleTab = role;
-    applyModalTitle.textContent = TAB_TITLES[role] || 'Apply as Week -1 Fellow';
-
-    modalTabs.forEach((t) => {
-      const isMatch = t.dataset.modalTab === role;
-      t.classList.toggle('active', isMatch);
-      t.setAttribute('aria-selected', isMatch ? 'true' : 'false');
-    });
-
-    formPanes.forEach((pane) => {
-      if (pane.dataset.pane === role) {
-        pane.removeAttribute('hidden');
-      } else {
-        pane.setAttribute('hidden', '');
-      }
-    });
-
-    formError.setAttribute('hidden', '');
-    receiptPane.setAttribute('hidden', '');
-    applicationForm.removeAttribute('hidden');
-  }
-
-  function openBuilderWithCircuit(circuitValue) {
-    setActiveRoleTab('builder');
-    const circuitSelect = applicationForm.querySelector('[name="builderCircuit"]');
-    if (circuitSelect && circuitValue) {
-      circuitSelect.value = circuitValue;
-    }
-    openModalElement(applyModal);
-  }
-
-  document.querySelectorAll('[data-open-modal]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      setActiveRoleTab(trigger.dataset.openModal || 'builder');
-      openModalElement(applyModal);
-    });
-  });
-
-  document.querySelectorAll('[data-apply-circuit]').forEach((trigger) => {
-    trigger.addEventListener('click', () => {
-      openBuilderWithCircuit(trigger.dataset.applyCircuit);
-    });
-  });
-
-  if (applyFromCircuitBtn) {
-    applyFromCircuitBtn.addEventListener('click', () => {
-      closeModalElement(circuitModal);
-      openBuilderWithCircuit(selectedCircuitValue);
-    });
-  }
-
-  if (applyToTrackBtn) {
-    applyToTrackBtn.addEventListener('click', () => {
-      closeModalElement(trackModal);
-      setActiveRoleTab('builder');
-      const pitchField = applicationForm.querySelector('[name="builderPitch"]');
-      if (pitchField && currentTrackTitle) {
-        pitchField.value = `Interested in Track: ${currentTrackTitle}. `;
-      }
-      openModalElement(applyModal);
-    });
-  }
-
-  modalTabs.forEach((tab) => {
-    tab.addEventListener('click', () => setActiveRoleTab(tab.dataset.modalTab));
-  });
-
-  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      closeModalElement(document.getElementById(btn.dataset.closeModal));
-    });
-  });
-
-  [circuitModal, trackModal, applyModal].forEach((backdrop) => {
-    if (!backdrop) return;
-    backdrop.addEventListener('click', (e) => {
-      if (e.target === backdrop) {
-        closeModalElement(backdrop);
-      }
-    });
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      closeModalElement(circuitModal);
-      closeModalElement(trackModal);
-      closeModalElement(applyModal);
-    }
-  });
-
-  applicationForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    formError.setAttribute('hidden', '');
-
-    const getVal = (name) => {
-      const el = applicationForm.querySelector(`[name="${name}"]`);
-      return el ? el.value.trim() : '';
+  /* ---------- Theme ---------- */
+  const themeToggle = $('#themeToggle');
+  if (themeToggle) {
+    const syncTheme = () => {
+      const dark = root.getAttribute('data-theme') === 'dark';
+      themeToggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
     };
+    themeToggle.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('plyavi-theme', next); } catch (e) { /* storage blocked */ }
+      syncTheme();
+    });
+    syncTheme();
+  }
 
-    let payload = null;
+  /* ---------- Header & active section ---------- */
+  const topbar = $('#topbar');
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      topbar.classList.toggle('is-scrolled', window.scrollY > 8);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
 
-    if (activeRoleTab === 'builder') {
-      const name = getVal('builderName');
-      const contact = getVal('builderContact');
-      const link = getVal('builderLink');
-      const pitch = getVal('builderPitch');
-      const early = applicationForm.querySelector('[name="builderEarly"]').checked;
+  const navLinks = $$('.nav a');
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      const id = entry.target.id;
+      navLinks.forEach((a) => a.classList.toggle('is-active', a.getAttribute('href') === '#' + id));
+    });
+  }, { rootMargin: '-45% 0px -54% 0px' });
+  $$('main section[id]').forEach((s) => sectionObserver.observe(s));
 
-      if (!name || !contact || !link || !pitch) {
-        formError.textContent = 'Please complete all required builder fields (Name, Contact, Link, and Problem Pitch).';
-        formError.removeAttribute('hidden');
-        return;
+  /* ---------- Mobile menu ---------- */
+  const menuBtn = $('#menuBtn');
+  const sheet = $('#mobileMenu');
+  function setMenu(open) {
+    sheet.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
+  menuBtn.addEventListener('click', () => setMenu(sheet.hidden));
+  sheet.addEventListener('click', (e) => { if (e.target.closest('a, button')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) { setMenu(false); menuBtn.focus(); } });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
+
+  /* ---------- Live chip ---------- */
+  const liveText = $('#liveText');
+  if (CONFIG.nextCity && CONFIG.nextCity.dayZero) {
+    const dayZero = new Date(CONFIG.nextCity.dayZero).getTime();
+    const arrive = dayZero - 7 * 864e5;
+    const tick = () => {
+      const now = Date.now();
+      const label = CONFIG.nextCity.name;
+      if (now < arrive) {
+        const d = Math.ceil((arrive - now) / 864e5);
+        liveText.textContent = label + ' · starts in ' + d + (d === 1 ? ' day' : ' days');
+      } else if (now < dayZero) {
+        const d = Math.ceil((dayZero - now) / 864e5);
+        liveText.textContent = label + ' · live now, Day ' + d;
+      } else {
+        liveText.textContent = 'Announcing soon';
       }
+    };
+    tick();
+    setInterval(tick, 60000);
+  }
 
-      payload = {
-        submissionType: 'PLYAVI_BUILDER_FELLOW',
-        submittedAt: new Date().toISOString(),
-        name,
-        contact,
-        craft: getVal('builderRole'),
-        targetCircuit: getVal('builderCircuit'),
-        portfolioOrGithub: link,
-        localIssueFocus: pitch,
-        commitsToWeekMinusOne: early
-      };
-    } else if (activeRoleTab === 'partner') {
-      const org = getVal('partnerOrg');
-      const city = getVal('partnerCity');
-      const contact = getVal('partnerContact');
-      const issue = getVal('partnerIssue');
+  /* ---------- The week ---------- */
+  const tabsEl = $('#dayTabs');
+  const panel = $('#dayPanel');
+  let activeDay = 0;
+  tabsEl.innerHTML = DAYS.map((d, i) => (
+    '<button class="daytab" type="button" role="tab" id="daytab-' + i + '" aria-controls="dayPanel" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-i="' + i + '">' +
+      '<span class="daytab__n">' + d.n.replace('Day ', '') + '</span><span class="daytab__l">' + d.label + '</span>' +
+    '</button>'
+  )).join('');
+  const dayTabs = $$('.daytab', tabsEl);
 
-      if (!org || !city || !contact || !issue) {
-        formError.textContent = 'Please provide your organization, host city/country, contact info, and issue summary.';
-        formError.removeAttribute('hidden');
-        return;
+  function renderDay(i, animate) {
+    const d = DAYS[i];
+    panel.setAttribute('aria-labelledby', 'daytab-' + i);
+    const media = d.video
+      ? '<video src="assets/video/' + d.video + '.mp4" poster="assets/video/' + d.video + '.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="' + ALT[d.video] + '"' + (reduceMotion.matches ? '' : ' autoplay') + '></video>'
+      : '<picture><source type="image/webp" srcset="assets/photos/' + d.img + '-720.webp 720w, assets/photos/' + d.img + '-1200.webp 1200w" sizes="(max-width: 960px) 100vw, 560px" /><img src="assets/photos/' + d.img + '-1200.jpg" width="1200" height="750" alt="' + ALT[d.img] + '" decoding="async" /></picture>';
+    panel.innerHTML =
+      '<figure class="dayview__img' + (d.video ? ' is-video' : '') + '">' + media + '</figure>' +
+      '<p class="dayview__code mono">' + d.n + ' · ' + d.label + '</p>' +
+      '<h3 class="dayview__t">' + d.title + '</h3>' +
+      '<p class="dayview__p">' + d.summary + '</p>' +
+      '<ul class="dayview__plan">' +
+        ['Morning', 'Afternoon', 'Evening'].map((t, k) => '<li><span class="mono">' + t + '</span><span>' + d.plan[k] + '</span></li>').join('') +
+      '</ul>';
+    if (animate && !reduceMotion.matches) {
+      panel.classList.remove('is-swap');
+      void panel.offsetWidth;
+      panel.classList.add('is-swap');
+    }
+  }
+  function selectDay(i, focus) {
+    activeDay = i;
+    dayTabs.forEach((t, k) => {
+      const on = k === i;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
+    renderDay(i, true);
+    const tab = dayTabs[i];
+    if (focus) tab.focus({ preventScroll: true });
+    if (tabsEl.scrollWidth > tabsEl.clientWidth) {
+      tabsEl.scrollTo({ left: tab.offsetLeft - 20, behavior: reduceMotion.matches ? 'auto' : 'smooth' });
+    }
+  }
+  tabsEl.addEventListener('click', (e) => {
+    const t = e.target.closest('.daytab');
+    if (t) selectDay(Number(t.dataset.i));
+  });
+  tabsEl.addEventListener('keydown', (e) => {
+    const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    let next = null;
+    if (e.key in keys) next = (activeDay + keys[e.key] + DAYS.length) % DAYS.length;
+    if (e.key === 'Home') next = 0;
+    if (e.key === 'End') next = DAYS.length - 1;
+    if (next !== null) { e.preventDefault(); selectDay(next, true); }
+  });
+  renderDay(0, false);
+
+  /* ---------- Filters ---------- */
+  function bindFilter(groupSel, itemsSel, onChange) {
+    const group = $(groupSel);
+    group.addEventListener('click', (e) => {
+      const chip = e.target.closest('.chip');
+      if (!chip) return;
+      const f = chip.dataset.filter;
+      $$('.chip', group).forEach((c) => {
+        const on = c === chip;
+        c.classList.toggle('is-on', on);
+        c.setAttribute('aria-pressed', String(on));
+      });
+      $$(itemsSel).forEach((el) => {
+        const cat = el.dataset.cat;
+        el.hidden = !(f === 'all' || cat === f || cat === 'all');
+      });
+      if (onChange) onChange(f);
+    });
+  }
+  bindFilter('#circuitFilter', '.circuit', (f) => {
+    $$('#routeSvg .city').forEach((g) => {
+      const cats = g.dataset.cats.split(' ');
+      g.classList.toggle('is-dim', !(f === 'all' || f === 'devcon' || cats.includes(f)));
+    });
+  });
+
+  /* ---------- Tracks ---------- */
+  const tracksGrid = $('#tracksGrid');
+  tracksGrid.innerHTML = TRACKS.map((t) => (
+    '<article class="track reveal" data-cat="' + t.cat + '" data-photo="' + t.photo + '" tabindex="-1">' +
+      '<figure class="track__img"><picture><source type="image/webp" srcset="assets/photos/' + t.photo + '-720.webp" /><img src="assets/photos/' + t.photo + '-1200.jpg" width="1200" height="750" alt="" loading="lazy" decoding="async" /></picture></figure>' +
+      '<div class="track__top"><span class="track__path">~/ ' + t.id + '</span><span class="tag tag--' + t.cat + '">' + t.catLabel + '</span></div>' +
+      '<h3 class="track__t">' + t.title + '</h3>' +
+      '<p class="pfrow pfrow--problem"><span class="pfrow__k">Problem</span><span>' + t.problem + '</span></p>' +
+      '<p class="pfrow pfrow--fix"><span class="pfrow__k">Fix</span><span>' + t.fix + '</span></p>' +
+      '<button class="link" type="button" data-track="' + t.id + '">Read the brief <svg aria-hidden="true"><use href="#arrow" /></svg></button>' +
+    '</article>'
+  )).join('');
+  bindFilter('#trackFilter', '.track');
+
+  const trackDialog = $('#trackDialog');
+  let currentTrack = null;
+  tracksGrid.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-track]');
+    if (!btn) return;
+    const t = TRACKS.find((x) => x.id === btn.dataset.track);
+    currentTrack = t;
+    $('#trackCode').textContent = '~/ ' + t.id + ' · ' + t.catLabel;
+    $('#trackTitle').textContent = t.title;
+    $('#trackBody').innerHTML =
+      '<figure class="brief__img"><picture><source type="image/webp" srcset="assets/photos/' + t.photo + '-1200.webp" /><img src="assets/photos/' + t.photo + '-1200.jpg" width="1200" height="750" alt="" decoding="async" /></picture></figure>' +
+      '<div class="brief__block brief__block--problem"><h3>Problem</h3><p>' + t.problem + '</p></div>' +
+      '<div class="brief__block brief__block--fix"><h3>Fix</h3><p>' + t.fix + '</p></div>' +
+      '<div class="brief__block"><h3>Ships in 7 days</h3><p>' + t.ships + '</p></div>' +
+      '<div class="brief__block"><h3>Why this works</h3><p>' + t.why + '</p></div>' +
+      '<div class="brief__block"><h3>People needed</h3><ul class="brief__roles">' + t.roles.map((r) => '<li>' + r + '</li>').join('') + '</ul></div>';
+    openDialog(trackDialog, btn);
+  });
+  $('#trackApply').addEventListener('click', () => {
+    const t = currentTrack;
+    closeDialog(trackDialog, false);
+    openApply('fellow', { motivation: t ? 'I would like to work on ' + t.title.toLowerCase() + '. ' : '' });
+  });
+
+  /* ---------- Dialog helpers ---------- */
+  let lastTrigger = null;
+  function openDialog(dlg, trigger) {
+    lastTrigger = trigger || document.activeElement;
+    if (!dlg.open) dlg.showModal();
+    document.body.classList.add('has-modal');
+  }
+  function closeDialog(dlg, restore) {
+    if (dlg.open) dlg.close();
+    if (restore !== false && lastTrigger && document.contains(lastTrigger)) lastTrigger.focus({ preventScroll: true });
+  }
+  $$('dialog.modal').forEach((dlg) => {
+    dlg.addEventListener('click', (e) => {
+      if (e.target === dlg) closeDialog(dlg);
+      if (e.target.closest('[data-close]')) closeDialog(dlg);
+    });
+    dlg.addEventListener('close', () => {
+      if (!$$('dialog.modal').some((d) => d.open)) document.body.classList.remove('has-modal');
+    });
+  });
+
+  /* ---------- Application form ---------- */
+  const applyDialog = $('#applyDialog');
+  const form = $('#applyForm');
+  const done = $('#applyDone');
+  const formError = $('#formError');
+  const submitBtn = $('#applySubmit');
+  const roleTabs = $$('[data-role-tab]');
+  let role = 'fellow';
+
+  function setRole(next) {
+    role = next;
+    form.elements.role.value = next;
+    roleTabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.roleTab === next)));
+    $$('.form__set', form).forEach((fs) => {
+      const on = fs.dataset.for === next;
+      fs.hidden = !on;
+      fs.disabled = !on;
+    });
+    const c = ROLE_COPY[next];
+    $('#applyKicker').textContent = c.kicker;
+    $('#applyTitle').textContent = c.title;
+    submitBtn.firstChild.textContent = c.submit + ' ';
+    formError.textContent = '';
+  }
+  roleTabs.forEach((t) => t.addEventListener('click', () => setRole(t.dataset.roleTab)));
+  $('.seg').addEventListener('keydown', (e) => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = roleTabs.findIndex((t) => t.dataset.roleTab === role);
+    const n = roleTabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + roleTabs.length) % roleTabs.length];
+    setRole(n.dataset.roleTab);
+    n.focus();
+  });
+
+  function activeSet() { return $('.form__set[data-for="' + role + '"]', form); }
+
+  function openApply(nextRole, preset, trigger) {
+    form.hidden = false;
+    done.hidden = true;
+    $('.seg').hidden = false;
+    setRole(nextRole || 'fellow');
+    const set = activeSet();
+    if (preset) {
+      if (preset.circuit) { const s = $('[name="circuit"]', set); if (s) s.value = preset.circuit; }
+      if (preset.interest) { const s = $('[name="interest"]', set); if (s) s.value = preset.interest; }
+      if (preset.motivation) { const s = $('[name="motivation"]', set); if (s && !s.value) s.value = preset.motivation; }
+    }
+    openDialog(applyDialog, trigger);
+    const first = $('input:not([type=hidden]):not(.hp), select, textarea', set);
+    if (first && window.matchMedia('(min-width: 641px)').matches) first.focus();
+  }
+
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-open="apply"]');
+    if (!t) return;
+    e.preventDefault();
+    openApply(t.dataset.role, { circuit: t.dataset.circuit, interest: t.dataset.interest }, t);
+  });
+
+  const MESSAGES = {
+    valueMissing: 'This field is required.',
+    typeMismatchemail: 'Enter a valid email address, like name@example.com.',
+    typeMismatchurl: 'Enter a full link, like https://github.com/you.'
+  };
+  function fieldMessage(el) {
+    if (el.validity.valueMissing) return el.type === 'checkbox' ? 'Please confirm to continue.' : MESSAGES.valueMissing;
+    if (el.validity.typeMismatch) return MESSAGES['typeMismatch' + el.type] || 'Check this field.';
+    return '';
+  }
+  function setFieldError(el, msg) {
+    const wrap = el.closest('.field, .check');
+    let err = wrap && $('.field__err', wrap);
+    if (msg) {
+      el.setAttribute('aria-invalid', 'true');
+      if (wrap && !err) {
+        err = document.createElement('span');
+        err.className = 'field__err';
+        err.id = el.id ? el.id + '-err' : '';
+        wrap.appendChild(err);
+        if (err.id) el.setAttribute('aria-describedby', err.id);
       }
-
-      payload = {
-        submissionType: 'PLYAVI_HOST_PARTNER_ISSUE',
-        submittedAt: new Date().toISOString(),
-        organization: org,
-        hostCityCountry: city,
-        contact,
-        nearestEthEvent: getVal('partnerEvent'),
-        issueSummary: issue,
-        desired7DayOutcome: getVal('partnerOutcome') || 'To be scoped with Plyavi advisory circle'
-      };
+      if (err) err.textContent = msg;
     } else {
-      const org = getVal('sponsorOrg');
-      const contact = getVal('sponsorContact');
+      el.removeAttribute('aria-invalid');
+      if (err) err.remove();
+      el.removeAttribute('aria-describedby');
+    }
+  }
+  form.addEventListener('blur', (e) => {
+    const el = e.target;
+    if (el.type === 'url' && el.value && !/^https?:\/\//i.test(el.value.trim())) el.value = 'https://' + el.value.trim();
+    if (el.hasAttribute('aria-invalid')) setFieldError(el, fieldMessage(el));
+  }, true);
+  form.addEventListener('input', (e) => {
+    if (e.target.hasAttribute('aria-invalid')) setFieldError(e.target, fieldMessage(e.target));
+  });
+  form.addEventListener('change', (e) => {
+    if (e.target.hasAttribute('aria-invalid')) setFieldError(e.target, fieldMessage(e.target));
+  });
 
-      if (!org || !contact) {
-        formError.textContent = 'Please enter your foundation/DAO name and a contact handle or email.';
-        formError.removeAttribute('hidden');
-        return;
-      }
+  function collect(container) {
+    const data = {};
+    $$('input, select, textarea', container).forEach((el) => {
+      if (!el.name || el.matches(':disabled') || el.classList.contains('hp')) return;
+      data[el.name] = el.type === 'checkbox' ? el.checked : el.value.trim();
+    });
+    return data;
+  }
+  function summarise(data) {
+    const labels = {
+      role: 'Applying as', name: 'Name', email: 'Email', organisation: 'Organisation', city: 'City', skill: 'Main skill',
+      circuit: 'Circuit', link: 'Link', motivation: 'Motivation', problem: 'Problem', interest: 'Interest', notes: 'Notes', commit: 'Can attend all seven days'
+    };
+    const roleName = { fellow: 'Builder', partner: 'Local group', sponsor: 'Sponsor' };
+    return Object.keys(data).filter((k) => data[k] !== '' && data[k] !== undefined).map((k) => {
+      let v = data[k];
+      if (k === 'role') v = roleName[v];
+      if (typeof v === 'boolean') v = v ? 'Yes' : 'No';
+      return (labels[k] || k) + ': ' + v;
+    }).join('\n');
+  }
+  async function send(payload) {
+    const res = await fetch(CONFIG.formEndpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+  }
+  function mailtoHref(subject, body) {
+    return 'mailto:' + CONFIG.contactEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  }
 
-      payload = {
-        submissionType: 'PLYAVI_ECOSYSTEM_STEWARD',
-        submittedAt: new Date().toISOString(),
-        organization: org,
-        contact,
-        supportModel: getVal('sponsorSupport'),
-        notes: getVal('sponsorNotes') || 'General residency support inquiry'
-      };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    formError.textContent = '';
+    if (form.elements.company_website.value) return;
+
+    const fields = $$('input, select, textarea', activeSet()).filter((el) => el.willValidate);
+    let firstBad = null;
+    fields.forEach((el) => {
+      const msg = el.checkValidity() ? '' : fieldMessage(el);
+      setFieldError(el, msg);
+      if (msg && !firstBad) firstBad = el;
+    });
+    if (firstBad) {
+      formError.textContent = 'A few fields need your attention.';
+      firstBad.focus();
+      return;
     }
 
-    receiptPreview.textContent = JSON.stringify(payload, null, 2);
-    applicationForm.setAttribute('hidden', '');
-    receiptPane.removeAttribute('hidden');
+    const data = collect(form);
+    const payload = Object.assign({ type: 'application', submittedAt: new Date().toISOString(), page: location.href }, data);
+    const c = ROLE_COPY[role];
+    const fallback = $('#doneFallback');
+
+    if (CONFIG.formEndpoint) {
+      submitBtn.classList.add('is-loading');
+      submitBtn.setAttribute('aria-busy', 'true');
+      try {
+        await send(payload);
+        fallback.hidden = true;
+        $('#doneTitle').textContent = c.done;
+        $('#doneText').textContent = c.doneText;
+        showDone();
+        form.reset();
+      } catch (err) {
+        formError.textContent = 'We could not send that. Check your connection and try again.';
+      } finally {
+        submitBtn.classList.remove('is-loading');
+        submitBtn.removeAttribute('aria-busy');
+      }
+      return;
+    }
+
+    const text = summarise(data);
+    $('#donePre').textContent = text;
+    const mail = $('#doneMail');
+    if (CONFIG.contactEmail) {
+      mail.hidden = false;
+      mail.href = mailtoHref('Plyavi · ' + c.title, text);
+    } else {
+      mail.hidden = true;
+    }
+    fallback.hidden = false;
+    $('#doneTitle').textContent = 'One last step.';
+    $('#doneText').textContent = CONFIG.contactEmail
+      ? 'Send these details to the Plyavi team by email to complete your submission.'
+      : 'Copy these details and send them to the Plyavi team to complete your submission.';
+    showDone();
   });
 
-  resetApplicationBtn.addEventListener('click', () => {
-    receiptPane.setAttribute('hidden', '');
-    applicationForm.removeAttribute('hidden');
-  });
+  function showDone() {
+    form.hidden = true;
+    $('.seg').hidden = true;
+    done.hidden = false;
+    $('#applyKicker').textContent = ROLE_COPY[role].kicker;
+    $('#applyTitle').textContent = role === 'fellow' ? 'Application' : role === 'partner' ? 'Your problem' : 'Partnership';
+    const heading = $('.done__t', done);
+    heading.setAttribute('tabindex', '-1');
+    heading.focus();
+  }
 
-  copyReceiptBtn.addEventListener('click', async () => {
-    const text = receiptPreview.textContent;
-    const original = copyReceiptBtn.textContent;
+  $('#doneCopy').addEventListener('click', () => copy($('#donePre').textContent));
+
+  async function copy(text) {
     try {
       await navigator.clipboard.writeText(text);
-      copyReceiptBtn.textContent = 'Copied to Clipboard ✓';
-    } catch {
-      copyReceiptBtn.textContent = 'Select & Copy Above';
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
     }
-    setTimeout(() => {
-      copyReceiptBtn.textContent = original;
-    }, 2000);
+    toast('Copied to clipboard');
+  }
+
+  const toastEl = $('#toast');
+  let toastTimer;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 2400);
+  }
+
+  /* ---------- Notify form ---------- */
+  const notify = $('#notifyForm');
+  const notifyEmail = $('#notifyEmail');
+  const notifyMsg = $('#notifyMsg');
+  notify.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    notifyMsg.classList.remove('is-error');
+    if (!notifyEmail.checkValidity()) {
+      notifyEmail.setAttribute('aria-invalid', 'true');
+      notifyMsg.classList.add('is-error');
+      notifyMsg.textContent = notifyEmail.value ? 'That email does not look right.' : 'Add your email first.';
+      notifyEmail.focus();
+      return;
+    }
+    notifyEmail.removeAttribute('aria-invalid');
+    const email = notifyEmail.value.trim();
+    if (CONFIG.formEndpoint) {
+      const btn = $('button', notify);
+      btn.classList.add('is-loading');
+      try {
+        await send({ type: 'waitlist', email: email, submittedAt: new Date().toISOString() });
+        notifyMsg.textContent = 'You are on the list. We will write when the next city opens.';
+        notify.reset();
+      } catch (err) {
+        notifyMsg.classList.add('is-error');
+        notifyMsg.textContent = 'We could not add you just now. Please try again.';
+      } finally {
+        btn.classList.remove('is-loading');
+      }
+    } else if (CONFIG.contactEmail) {
+      window.location.href = mailtoHref('Notify me: next Plyavi host city', 'Please add ' + email + ' to the Plyavi updates list.');
+      notifyMsg.textContent = 'Your email app should open with the request ready to send.';
+    } else {
+      notifyMsg.classList.add('is-error');
+      notifyMsg.textContent = 'Sign-ups open shortly. Please check back soon.';
+    }
+  });
+  notifyEmail.addEventListener('input', () => {
+    if (notifyEmail.hasAttribute('aria-invalid') && notifyEmail.checkValidity()) {
+      notifyEmail.removeAttribute('aria-invalid');
+      notifyMsg.textContent = '';
+    }
   });
 
-  /* ------------------------------------------------------------------------
-     10. Cohort Dispatch Form ("Get on the list")
-     ------------------------------------------------------------------------ */
-  const dispatchForm = document.getElementById('dispatchForm');
-  const dispatchEmail = document.getElementById('dispatchEmail');
-  const dispatchFeedback = document.getElementById('dispatchFeedback');
+  /* ---------- FAQ: one open at a time ---------- */
+  const qas = $$('#faqList .qa');
+  qas.forEach((d) => d.addEventListener('toggle', () => {
+    if (d.open) qas.forEach((o) => { if (o !== d) o.open = false; });
+  }));
 
-  if (dispatchForm && dispatchEmail && dispatchFeedback) {
-    dispatchForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const email = dispatchEmail.value.trim();
-      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-      dispatchFeedback.removeAttribute('hidden');
-      dispatchFeedback.classList.remove('is-success', 'is-error');
-      if (!valid) {
-        dispatchFeedback.classList.add('is-error');
-        dispatchFeedback.textContent = 'Please enter a valid email address.';
-        return;
-      }
-
-      dispatchFeedback.classList.add('is-success');
-      dispatchFeedback.textContent = `DISPATCH REGISTERED (LOCAL PREVIEW): ${email}`;
-      dispatchEmail.value = '';
-    });
+  /* ---------- Reveal on scroll ---------- */
+  const reveals = $$('.reveal, .squiggle');
+  if ('IntersectionObserver' in window && !reduceMotion.matches) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.15 });
+    reveals.forEach((el) => io.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-in'));
   }
+
+  /* ---------- Background videos: play only while visible ---------- */
+  const autoVideos = $$('video[data-autoplay]');
+  function setToggle(btn, playing) {
+    if (!btn) return;
+    btn.classList.toggle('is-paused', !playing);
+    btn.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+  }
+  if ('IntersectionObserver' in window) {
+    const vio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        const v = en.target;
+        if (en.isIntersecting && !reduceMotion.matches && !v.dataset.userPaused) {
+          const p = v.play();
+          if (p && p.catch) p.catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.2 });
+    autoVideos.forEach((v) => vio.observe(v));
+  }
+  autoVideos.forEach((v) => {
+    const btn = v.parentElement.querySelector('[data-video-toggle]');
+    v.addEventListener('play', () => setToggle(btn, true));
+    v.addEventListener('pause', () => setToggle(btn, false));
+    setToggle(btn, false);
+    if (btn) btn.addEventListener('click', () => {
+      if (v.paused) { delete v.dataset.userPaused; v.play().catch(() => {}); }
+      else { v.dataset.userPaused = '1'; v.pause(); }
+    });
+  });
+
+  $('#year').textContent = String(new Date().getFullYear());
+  onScroll();
 })();
